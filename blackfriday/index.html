@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF3EF">
+<title>Black Friday · Miss Katty Land</title>
+<meta property="og:title" content="Black Friday · Una actividad de regalo para su cumple">
+<meta property="og:description" content="Paquetes seleccionados. Reserva del 27 al 30 de noviembre para cumpleaños de enero y febrero.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://misskattyland.github.io/blackfriday/">
+<meta property="og:image" content="https://misskattyland.github.io/blackfriday/img/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0D837F;--noche:#06403F;--noche2:#096561;--rosa:#DE6A63;--turq:#0D837F;--agua:#aee3dd;--oro:#FFD86B;--naranja:#F29B5C;--crema:#FFF8EC;--texto:#3d3033;--suave:#73646a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--texto);font:16px/1.45 Nunito,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+h1,h2,h3,.baloo{font-family:'Baloo 2',"Arial Black",sans-serif;line-height:1.05}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;position:relative;padding-bottom:96px}
+.wrap{overflow-x:clip}
+#fondo{position:fixed;inset:0;pointer-events:none;z-index:0}
+main,header,footer{position:relative;z-index:1}
+.band{display:flex;justify-content:center;overflow:hidden;height:22px}
+.band i{flex:0 0 26px;height:22px;background:var(--c);clip-path:polygon(0 0,100% 0,50% 100%)}
+/* reloj */
+.reloj{position:sticky;top:0;z-index:15;background:linear-gradient(90deg,var(--rosa),var(--naranja));color:#fff;text-align:center;padding:7px 10px;font-weight:800;font-size:13.5px;display:flex;gap:10px;justify-content:center;align-items:center}
+.reloj time{font-family:'Baloo 2';font-size:17px;background:rgba(0,0,0,.22);border-radius:8px;padding:0 9px;font-variant-numeric:tabular-nums}
+/* portada */
+.hero{text-align:center;color:#fff;padding:14px 16px 8px;overflow:hidden}
+.logo{display:inline-block;background:#fff;border-radius:18px;padding:6px 16px}
+.logo img{height:52px}
+.bf{margin-top:10px;filter:drop-shadow(0 5px 0 rgba(6,64,63,.4));font-size:clamp(54px,17vw,92px);font-weight:800;letter-spacing:-.01em;line-height:.86;text-transform:uppercase}
+.bf span{display:block;background:linear-gradient(100deg,#fff 30%,var(--oro) 45%,#fff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 4.5s linear infinite}
+@keyframes brillo{from{background-position:120% 0}to{background-position:-130% 0}}
+.promesa{font-family:'Baloo 2';font-size:25px;line-height:1.1;margin-top:10px}
+.promesa em{font-style:normal;color:var(--noche);background:var(--oro);border-radius:10px;padding:0 10px;display:inline-block;transform:rotate(-2deg)}
+/* caja de regalo */
+.escena{position:relative;height:326px;margin:8px auto 0;max-width:390px}
+.regalo{position:absolute;left:50%;bottom:14px;width:150px;height:150px;margin-left:-75px;border:0;background:none;z-index:3}
+.cuerpo-r{position:absolute;left:8px;right:8px;bottom:0;height:98px;background:linear-gradient(160deg,#ef857c,#c4524c);border-radius:8px 8px 18px 18px;box-shadow:0 22px 40px rgba(222,106,99,.35)}
+.tapa{position:absolute;left:0;right:0;bottom:92px;height:34px;background:linear-gradient(160deg,#f6968d,#d45f58);border-radius:10px;transform-origin:12% 100%;transition:transform .75s cubic-bezier(.2,1.5,.4,1)}
+.cuerpo-r:after,.tapa:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:26px;margin-left:-13px;background:linear-gradient(90deg,#e8b850,#ffe19a,#e8b850)}
+.mono{position:absolute;left:50%;top:-26px;width:0;z-index:2}
+.mono:before,.mono:after{content:"";position:absolute;top:0;width:36px;height:27px;border:9px solid var(--oro);border-radius:50% 50% 0 50%}
+.mono:before{right:0;transform:rotate(14deg)}.mono:after{left:0;transform:scaleX(-1) rotate(14deg)}
+.regalo{animation:late 2.4s ease-in-out infinite}
+@keyframes late{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-4deg)}84%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+.abierto .regalo{animation:none}
+.abierto .tapa{transform:translate(-92px,92px) rotate(-17deg)}
+.luz{position:absolute;left:50%;bottom:60px;width:360px;height:360px;margin-left:-180px;border-radius:50%;background:repeating-conic-gradient(rgba(255,216,107,.2) 0 9deg,transparent 9deg 20deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 68%);mask:radial-gradient(circle,#000 10%,transparent 68%);opacity:0;transition:opacity .8s;animation:gira 40s linear infinite}
+.abierto .luz{opacity:1}
+@keyframes gira{to{transform:rotate(360deg)}}
+.v{position:absolute;left:50%;bottom:50px;width:112px;margin-left:-56px;background:#fff;border-radius:14px;padding:5px 5px 3px;color:var(--texto);opacity:0;transform:translateY(40px) scale(.2);transition:transform .8s cubic-bezier(.2,1.35,.4,1),opacity .4s;z-index:2}
+.v img{width:100%;height:116px;object-fit:cover;border-radius:10px}
+.v figcaption{font-weight:800;font-size:11.5px;padding-top:2px;white-space:nowrap}
+.abierto .v{opacity:1}
+.abierto .v1{transform:translate(-122px,-72px) rotate(-10deg)}
+.abierto .v2{transform:translate(0,-118px) rotate(2deg);transition-delay:.14s}
+.abierto .v3{transform:translate(122px,-72px) rotate(10deg);transition-delay:.28s}
+.condi{font-weight:700;color:#fff;font-size:14.5px;margin:4px 6px 14px}
+.condi b{color:var(--oro)}
+.btn{display:block;width:100%;text-align:center;background:var(--rosa);color:#fff;text-decoration:none;font-weight:800;font-size:17px;border:0;border-radius:999px;padding:14px 18px;box-shadow:0 5px 0 #a94640}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a94640}
+.hero .btn{max-width:330px;margin:0 auto 6px;background:var(--oro);color:var(--noche);box-shadow:0 5px 0 #b38c36}
+/* secciones */
+.tit{color:#fff;text-align:center;padding:34px 18px 12px}
+.tit h2{font-size:34px;text-shadow:0 3px 0 rgba(6,64,63,.35)}
+.tit h2 em{font-style:normal;color:var(--oro)}
+.tit p{color:#E4F7F5;margin-top:6px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px}
+.paso{background:var(--noche2);border:1.5px solid rgba(255,255,255,.22);border-radius:18px;padding:12px 6px;text-align:center;color:#fff;font-weight:800;font-size:13.5px;line-height:1.25}
+.paso b{display:block;font-family:'Baloo 2';font-size:30px;color:var(--oro);line-height:1}
+/* escaparate de regalos */
+.regalos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 9% 14px;scrollbar-width:none}
+.regalos::-webkit-scrollbar{display:none}
+.regalos,.regalos button,.regalos a{touch-action:pan-y pinch-zoom}
+.gcard{scroll-snap-stop:always}
+.gcard{flex:0 0 100%;scroll-snap-align:center;background:var(--crema);border-radius:26px;overflow:hidden;border:3px solid var(--oro);display:flex;flex-direction:column}
+.gfoto{position:relative;height:330px;border:0;padding:0;background:#222;display:block;width:100%}
+.gfoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;opacity:0;transition:opacity .9s,transform 5s linear}
+.gfoto img.on{opacity:1;transform:scale(1.08)}
+.lazo{position:absolute;left:0;top:14px;background:var(--rosa);color:#fff;font-weight:800;padding:7px 16px;border-radius:0 999px 999px 0}
+.vermas{position:absolute;right:10px;bottom:10px;background:rgba(6,64,63,.85);color:#fff;font-weight:800;font-size:12.5px;border-radius:999px;padding:7px 13px}
+.gtxt{padding:12px 16px 16px;text-align:center}
+.gtxt h3{font-size:28px;color:var(--turq)}
+.valor{margin:9px 0;font-size:13.5px;color:var(--suave);font-weight:700;background:#fff;border:2px dashed var(--oro);border-radius:14px;padding:7px}
+.valor b{display:block;font-family:'Baloo 2';font-size:21px;color:var(--rosa)}
+.donde{font-size:13px;font-weight:800;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chips a{font-size:12.5px;font-weight:800;color:var(--turq);background:#fff;border:1.5px solid var(--agua);border-radius:999px;padding:8px 11px;text-decoration:none}
+.puntos{display:flex;gap:7px;justify-content:center}
+.puntos button{width:11px;height:11px;border-radius:99px;border:0;background:rgba(255,255,255,.38);transition:width .3s,background .3s}
+.puntos button.on{width:30px;background:var(--oro)}
+/* tarjetas de regalo chiquitas (la version elegida) */
+.chicas .regalos{padding:6px 19% 12px;gap:10px}
+.chicas .gcard{border-radius:20px}
+.chicas .gfoto{height:178px}
+.chicas .lazo{top:8px;font-size:11.5px;padding:4px 10px}
+.chicas .vermas{right:6px;bottom:6px;font-size:11px;padding:5px 9px}
+.chicas .gtxt{padding:8px 9px 11px}
+.chicas .gtxt h3{font-size:20px}
+.chicas .gtxt>p:first-of-type{font-size:12.5px;line-height:1.25}
+.chicas .valor{margin:6px 0;padding:5px;font-size:11.5px}
+.chicas .valor b{font-size:14px;line-height:1.15}
+.chicas .donde{font-size:11.5px;margin-bottom:5px}
+.chicas .chips{gap:4px}
+.chicas .chips a{font-size:11px;padding:6px 8px}
+/* menu de paquetes */
+.menu{position:sticky;top:36px;z-index:12;display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:rgba(10,104,100,.96);scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:800;font-size:13px;border:1.5px solid rgba(255,255,255,.38);border-radius:999px;padding:8px 14px}
+.menu a.on{background:var(--oro);border-color:var(--oro);color:var(--noche)}
+/* paquetes */
+.paq{background:#fff;border-radius:28px;margin:14px 12px 26px;overflow:hidden;position:relative;scroll-margin-top:96px}
+.tag{position:absolute;left:0;top:12px;z-index:3;background:var(--noche);color:#fff;font-weight:800;font-size:12.5px;border-radius:0 999px 999px 0;padding:7px 15px}
+.cinta{overflow-x:auto;background:var(--noche2);padding:8px 0;scrollbar-width:none}
+.cinta::-webkit-scrollbar{display:none}
+.tira{display:flex;width:max-content}
+.tira button{border:0;padding:0;margin-right:8px;width:138px;height:172px;border-radius:16px;overflow:hidden;background:#333}
+.tira img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;pointer-events:none}
+.pc{padding:14px 16px 4px;text-align:center}
+.pc h3{font-size:31px;color:var(--turq)}
+.gancho{color:var(--suave);font-size:14.5px;margin-top:3px}
+.suma{display:flex;align-items:flex-start;justify-content:center;gap:3px;margin:14px -6px 8px}
+.mini{flex:1 1 0;min-width:0;border:0;background:none;padding:0;text-align:center}
+.mini img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:50%;border:3px solid var(--agua)}
+.mini b{display:block;font-size:11px;line-height:1.15;margin-top:4px}
+.mas{align-self:flex-start;margin-top:22px;font-family:'Baloo 2';font-weight:800;font-size:22px;color:var(--suave)}
+.mas.oro{color:var(--rosa);font-size:30px;margin-top:17px}
+.hueco{position:relative}
+.hueco img{display:none;border:4px solid var(--oro);box-shadow:0 0 0 4px rgba(255,216,107,.35),0 8px 18px rgba(222,106,99,.4)}
+.hueco b{color:var(--rosa)}
+.caja{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;border:3px dashed var(--rosa);background:#fff4e0;animation:late 2.4s ease-in-out infinite}
+.caja i{font-style:normal;font-size:30px}.caja i:before{content:"🎁"}
+.hueco.lleno img{display:block;animation:pop .4s cubic-bezier(.2,1.3,.4,1)}
+.hueco.lleno .caja{display:none}
+@keyframes pop{from{transform:scale(.7) rotate(-12deg)}to{transform:none}}
+.lista{list-style:none;text-align:left;font-size:13.5px;color:var(--suave);border-top:1.5px dashed #eadfd8}
+.lista li{padding:6px 2px;border-bottom:1.5px dashed #eadfd8}.lista b{color:var(--texto)}
+.zona{margin:12px 10px 0;padding:14px 10px 10px;border-radius:24px;background:radial-gradient(circle at 50% 0,#14A29D,#07524F 75%);border:3px solid var(--oro);text-align:center;position:relative;overflow:hidden}
+.ztit{font-family:'Baloo 2';font-weight:800;font-size:25px;color:var(--oro);line-height:1.1}
+.zsub{color:#E4F7F5;font-size:13.5px;margin-bottom:10px}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.unico .ops{grid-template-columns:minmax(0,230px);justify-content:center}
+.op{display:flex;flex-direction:column;gap:6px}
+.elige{position:relative;flex:1;border:3px solid transparent;background:#fff;border-radius:18px;padding:5px 5px 9px;text-align:center;transition:border-color .25s,opacity .25s}
+.elige img{width:100%;height:158px;object-fit:cover;object-position:50% 28%;border-radius:13px}
+.elige b{display:block;font-family:'Baloo 2';font-size:18px;line-height:1.1;margin-top:6px}
+.elige em{display:block;font-style:normal;font-size:12.5px;color:var(--suave)}
+.elige small{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:800;color:var(--turq);background:#eefaf8;border-radius:99px;padding:2px 9px}
+.check{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);border:2.5px solid var(--rosa);color:transparent;font-weight:900;font-size:19px;display:grid;place-items:center}
+.elige[aria-checked="true"]{border-color:var(--oro);box-shadow:0 0 0 4px rgba(255,216,107,.4)}
+.elige[aria-checked="true"] .check{background:var(--rosa);color:#fff}
+.zona.elegido .elige[aria-checked="false"]{opacity:.55}
+.ojo{background:none;border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:7px}
+.casa{font-size:14.5px;text-align:center}
+.casareg{display:inline}
+.precio{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;background:var(--crema);border:2px solid #f0e0c2;border-radius:18px;padding:10px 14px;text-align:left}
+.precio small{display:block;font-size:12px;font-weight:800;color:var(--suave)}
+.precio strong{font-family:'Baloo 2';font-size:34px;line-height:1;color:var(--turq);white-space:nowrap}
+.sello{background:var(--rosa);color:#fff;border-radius:14px;padding:7px 12px;text-align:center;font-size:12px;font-weight:800;line-height:1.15;transform:rotate(-4deg)}
+.sello b{font-family:'Baloo 2';font-size:17px;white-space:nowrap}
+.hasta{font-size:12.5px;color:var(--suave);margin-top:7px}
+.resumen{font-size:14px;font-weight:800;color:var(--rosa);min-height:20px;margin:8px 0 8px}
+.paq .pc:last-child{padding-bottom:20px}
+/* katty y testimonios */
+.katty{margin:0 12px;background:var(--crema);border-radius:26px;overflow:hidden;text-align:center}
+.katty img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.katty p{padding:14px 18px 18px}
+.corre{overflow-x:auto;scrollbar-width:none;padding:4px 0}.corre::-webkit-scrollbar{display:none}
+.corre .tira{align-items:center}
+.corre img{width:250px;max-height:220px;object-fit:contain;margin-right:12px;border-radius:14px}
+.reserva{margin:30px 12px 0;background:linear-gradient(160deg,var(--oro),var(--naranja));border-radius:28px;padding:22px 18px 26px;text-align:center;color:var(--noche)}
+.reserva h2{font-size:30px}.reserva p{margin:9px 0 14px;font-weight:700}
+.reserva .btn{background:var(--noche);box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.faq{padding:0 12px}
+details{background:var(--noche2);border:1.5px solid rgba(255,255,255,.22);border-radius:16px;color:#fff;margin-bottom:8px;padding:0 14px}
+summary{cursor:pointer;font-weight:800;padding:13px 0}
+details p{color:#E4F7F5;padding:0 0 13px;font-size:14.5px}
+footer{color:#E4F7F5;font-size:12px;text-align:center;padding:20px 18px 6px}
+.pj{position:absolute;right:-6px;top:-4px;height:92px;pointer-events:none;opacity:0;transform:translateX(130px);transition:transform 1.4s cubic-bezier(.2,.9,.3,1.15),opacity .4s}
+.pj.izq{right:auto;left:-6px;transform:translateX(-130px) scaleX(-1)}
+.tit{position:relative;overflow:hidden}
+.tit.entra .pj{opacity:1;transform:none}.tit.entra .pj.izq{transform:scaleX(-1)}
+.tit.conpj h2{padding:0 54px}
+.fija{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(13,131,127,0),var(--fondo) 45%)}
+.fija a{display:flex;align-items:center;justify-content:center;gap:9px;max-width:430px;margin:0 auto;background:#25D366;color:#06351a;border:2.5px solid #fff;text-decoration:none;font-weight:800;border-radius:999px;padding:13px;text-align:center;line-height:1.15}
+.fija svg{flex:none}
+.rev{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.rev.ya{opacity:1;transform:none}
+.confeti{position:fixed;width:9px;height:14px;z-index:40;pointer-events:none;border-radius:2px}
+#fin{display:none;margin:16px 14px;background:var(--crema);border-radius:24px;padding:24px 18px;text-align:center}
+.termino #fin{display:block}
+.termino .reloj,.termino main>*:not(#fin),.termino .hero .escena,.termino .hero .condi,.termino .hero .btn,.termino .hero .promesa{display:none}
+/* botones que llevan a WhatsApp: verde oficial + logo */
+.btn.wsp,.hero .btn.wsp,.reserva .btn.wsp,.fija a{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25);box-shadow:0 4px 0 #1da851;transition:transform .12s,box-shadow .12s}
+.btn.wsp:active,.reserva .btn.wsp:active,.fija a:active{transform:translateY(3px);box-shadow:0 1px 0 #1da851}
+.btn.wsp svg{flex:none}
+/* visor de fotos: carrusel con la foto al centro y las vecinas a los lados */
+#vis{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(4,40,39,.96)}
+#vis.on{display:flex}
+.gal-st{position:relative;width:100%;height:min(72vh,560px);perspective:1000px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.gal-i{position:absolute;left:50%;top:50%;width:min(68vw,340px);transition:transform .45s ease,opacity .45s ease,filter .45s ease;will-change:transform}
+.gal-i img{width:100%;height:auto;max-height:68vh;object-fit:contain;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.5);-webkit-user-drag:none;pointer-events:none}
+.gal-i.c{transform:translate(-50%,-50%);z-index:3}
+.gal-i.l{transform:translate(-50%,-50%) translateX(-72%) scale(.8) rotateY(26deg);opacity:.6;filter:brightness(.6);z-index:2;cursor:pointer}
+.gal-i.r{transform:translate(-50%,-50%) translateX(72%) scale(.8) rotateY(-26deg);opacity:.6;filter:brightness(.6);z-index:2;cursor:pointer}
+.gal-i.h{transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;z-index:1}
+#vis button{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:var(--turq);color:#fff;font-size:28px;line-height:1;z-index:6;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+#vis .x{right:12px;top:calc(12px + env(safe-area-inset-top));background:#fff;color:var(--turq)}
+#vis .a{left:8px;top:calc(50% - 24px)}#vis .s{right:8px;top:calc(50% - 24px)}
+#vis .a:active,#vis .s:active{background:var(--rosa)}
+#vis p{color:#fff;font-weight:800;padding:12px 16px 0;text-align:center}
+/* ===== TEMA MENTA: el degradado de las imagenes de enlace de los catalogos ===== */
+:root{--fondo:#D4F0EC;--turq:#2B8A86;--tinta:#4a3a3a}
+html{background:#D4F0EC}
+body{background:transparent}
+body:before{content:"";position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;background:linear-gradient(160deg,#FFF3EF 0,#D4F0EC 52%,#AEE3DD 100%)}
+.hero,.tit{color:var(--tinta)}
+.bf{filter:none}
+.bf span{background:linear-gradient(100deg,#2B8A86 36%,#55D6CE 47%,#2B8A86 58%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text}
+.promesa em{background:#DE6A63;color:#fff}
+.luz{background:repeating-conic-gradient(rgba(242,201,107,.42) 0 9deg,transparent 9deg 20deg)}
+.v{box-shadow:0 8px 20px rgba(74,58,58,.2)}
+.condi{color:var(--tinta)}.condi b{color:#B94740}
+.hero .btn:not(.wsp){background:#2B8A86;color:#fff;box-shadow:0 5px 0 #1d625f}
+.tit h2{color:#2B8A86;text-shadow:none}.tit h2 em{color:#C9534D}
+.tit p{color:var(--tinta)}
+.paso{background:#fff;border-color:#fff;color:var(--tinta);box-shadow:0 6px 16px rgba(43,138,134,.16)}
+.paso b{color:#DE6A63}
+.gcard{box-shadow:0 8px 22px rgba(43,138,134,.2)}
+.puntos button{background:rgba(43,138,134,.3)}.puntos button.on{background:#2B8A86}
+.menu{background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(43,138,134,.18)}
+.menu a{color:#2B8A86;border-color:#AEE3DD}
+.menu a.on{background:#2B8A86;border-color:#2B8A86;color:#fff}
+.paq{box-shadow:0 10px 26px rgba(43,138,134,.2)}
+.tag{background:#2B8A86}
+.cinta{background:#E6F6F3}
+.zona{background:linear-gradient(160deg,#FFF3EF,#D4F0EC 60%,#C2EAE4)}
+.ztit{color:#B94740}.zsub{color:var(--tinta)}
+.elige{box-shadow:0 4px 12px rgba(43,138,134,.18)}
+.ojo{border-color:#2B8A86;color:#1F706D;background:#fff}
+.katty{box-shadow:0 8px 22px rgba(43,138,134,.2)}
+.corre img{box-shadow:0 4px 12px rgba(43,138,134,.18)}
+.reserva .btn:not(.wsp){background:#2B8A86}
+details{background:#fff;border-color:#fff;color:var(--tinta);box-shadow:0 4px 12px rgba(43,138,134,.14)}
+details p{color:var(--suave)}
+footer{color:#4f5f5d}
+.fija{background:linear-gradient(180deg,rgba(174,227,221,0),rgba(174,227,221,.96) 45%)}
+@media (prefers-reduced-motion:reduce){.bf span{background:none;color:#2B8A86}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rev{opacity:1;transform:none}.bf span{color:#fff}}
+</style></head><body class="chicas">
+<canvas id="fondo" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="reloj">🎁 La reserva con regalo cierra en <time id="reloj">27 al 30 nov</time></div>
+<header class="hero">
+  <div class="band" aria-hidden="true"><i style="--c:#DE6A63"></i><i style="--c:#F2C96B"></i><i style="--c:#2B8A86"></i><i style="--c:#55D6CE"></i><i style="--c:#DE6A63"></i><i style="--c:#F2C96B"></i><i style="--c:#2B8A86"></i><i style="--c:#55D6CE"></i><i style="--c:#DE6A63"></i><i style="--c:#F2C96B"></i><i style="--c:#2B8A86"></i><i style="--c:#55D6CE"></i><i style="--c:#DE6A63"></i><i style="--c:#F2C96B"></i><i style="--c:#2B8A86"></i><i style="--c:#55D6CE"></i><i style="--c:#DE6A63"></i><i style="--c:#F2C96B"></i><i style="--c:#2B8A86"></i><i style="--c:#55D6CE"></i><i style="--c:#DE6A63"></i><i style="--c:#F2C96B"></i><i style="--c:#2B8A86"></i><i style="--c:#55D6CE"></i><i style="--c:#DE6A63"></i><i style="--c:#F2C96B"></i><i style="--c:#2B8A86"></i><i style="--c:#55D6CE"></i><i style="--c:#DE6A63"></i><i style="--c:#F2C96B"></i></div>
+  <div class="logo" style="margin-top:10px"><img src="img/logo.png" alt="Miss Katty Land"></div>
+  <h1 class="bf"><span>Black</span><span>Friday</span></h1>
+  <p class="promesa">Su cumple de verano<br>viene con <em>un regalo</em></p>
+  <div class="escena">
+    <div class="luz"></div><figure class="v v1"><img src="img/bijou-1.jpg" alt="Bijoutería"><figcaption>Bijoutería</figcaption></figure><figure class="v v2"><img src="img/slime-1.jpg" alt="Slime Lab"><figcaption>Slime Lab</figcaption></figure><figure class="v v3"><img src="img/arte-1.jpg" alt="Estación de Arte"><figcaption>Estación de Arte</figcaption></figure>
+    <button class="regalo" aria-label="Abrir el regalo"><span class="tapa"><span class="mono"></span></span><span class="cuerpo-r"></span></button>
+  </div>
+  <p class="condi">Reserva del <b>27 al 30 de noviembre</b> para cumpleaños de <b>enero y febrero</b>. En paquetes seleccionados.</p>
+  <a class="btn" href="#regalos">Ver qué puedes elegir</a>
+</header>
+<main>
+<section id="fin"><h2>La promoción de Black Friday terminó 💛</h2><p style="margin:10px 0 16px">Igual podemos armar el cumple de tu peque. Escríbenos y revisamos tu fecha.</p><a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/51941474847?text=Hola%20Miss%20Katty%2C%20quiero%20informaci%C3%B3n%20para%20un%20cumplea%C3%B1os"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.200 15.250l-.300-.180-2.960.780.790-2.890-.190-.300A8.200 8.200 0 0 1 12 3.800zM8.500 7.300c-.200 0-.500.070-.750.350-.260.280-1 .970-1 2.360s1.020 2.740 1.160 2.930c.140.190 1.970 3.150 4.870 4.290 2.410.950 2.900.760 3.420.710.520-.050 1.680-.690 1.920-1.350.240-.660.240-1.230.170-1.350-.070-.120-.260-.190-.550-.330-.290-.140-1.680-.830-1.940-.920-.260-.100-.450-.140-.640.140-.190.290-.730.920-.900 1.110-.170.190-.330.210-.620.070-.290-.140-1.200-.440-2.290-1.410-.850-.750-1.420-1.690-1.580-1.970-.170-.290-.020-.440.120-.580.130-.130.290-.330.430-.500.140-.170.190-.290.290-.480.100-.190.050-.360-.020-.500-.070-.140-.640-1.550-.880-2.120-.230-.550-.470-.480-.640-.490z"/></svg><span>Escríbenos por WhatsApp</span></a></section>
+<div class="tit"><h2>Así de <em>fácil</em></h2></div>
+<div class="pasos"><div class="paso rev"><b>1</b>Elige tu paquete</div><div class="paso rev"><b>2</b>Escoge tu regalo</div><div class="paso rev"><b>3</b>Reserva hasta el 30 nov</div></div>
+<div class="tit conpj" id="regalos"><img class="pj" src="img/pj-nino.webp" alt=""><h2>Esto puedes <em>llevarte de regalo</em></h2><p>Elige según lo que más disfrute tu peque. Desliza para verlas 👉</p></div>
+<div class="regalos"><article class="gcard rev">
+  <button class="gfoto" data-act="bijou" aria-label="Ver fotos de Bijoutería">
+    <img src="img/bijou-1.jpg" alt="Bijoutería en un cumpleaños" loading="lazy" class="on"><img src="img/bijou-2.jpg" alt="Bijoutería en un cumpleaños" loading="lazy" class=""><img src="img/bijou-3.jpg" alt="Bijoutería en un cumpleaños" loading="lazy" class="">
+    <span class="lazo">🎁 Regalo</span><span class="vermas">Ver fotos</span></button>
+  <div class="gtxt"><h3>Bijoutería</h3><p>Crean su propia joyería y se la llevan a casa.</p><p class="valor">Suelta cuesta S/ 449<b>De regalo en Black Friday</b></p>
+  <p class="donde">Elígelo en 6 paquetes:</p><div class="chips"><a href="#pet-studio-creativo" data-pre="pet-studio-creativo:bijou">Pet Studio Creativo</a><a href="#novedad-squishy" data-pre="novedad-squishy:bijou">Novedad Squishy</a><a href="#creativo-plus" data-pre="creativo-plus:bijou">Creativo Plus</a><a href="#picnic-creativo" data-pre="picnic-creativo:bijou">Picnic Creativo</a><a href="#spa-creativo" data-pre="spa-creativo:bijou">Spa Creativo</a><a href="#gran-fiesta" data-pre="gran-fiesta:bijou">Gran Fiesta</a></div></div>
+</article><article class="gcard rev">
+  <button class="gfoto" data-act="slime" aria-label="Ver fotos de Slime Lab">
+    <img src="img/slime-1.jpg" alt="Slime Lab en un cumpleaños" loading="lazy" class="on"><img src="img/slime-2.jpg" alt="Slime Lab en un cumpleaños" loading="lazy" class=""><img src="img/slime-3.jpg" alt="Slime Lab en un cumpleaños" loading="lazy" class="">
+    <span class="lazo">🎁 Regalo</span><span class="vermas">Ver fotos</span></button>
+  <div class="gtxt"><h3>Slime Lab</h3><p>Mezclan colores y brillos para crear su propio slime y se lo llevan.</p><p class="valor">Suelta cuesta S/ 599<b>De regalo en Black Friday</b></p>
+  <p class="donde">Elígelo en 4 paquetes:</p><div class="chips"><a href="#novedad-squishy" data-pre="novedad-squishy:slime">Novedad Squishy</a><a href="#creativo-plus" data-pre="creativo-plus:slime">Creativo Plus</a><a href="#picnic-creativo" data-pre="picnic-creativo:slime">Picnic Creativo</a><a href="#spa-creativo" data-pre="spa-creativo:slime">Spa Creativo</a></div></div>
+</article><article class="gcard rev">
+  <button class="gfoto" data-act="arte" aria-label="Ver fotos de Estación de Arte">
+    <img src="img/arte-1.jpg" alt="Estación de Arte en un cumpleaños" loading="lazy" class="on"><img src="img/arte-2.jpg" alt="Estación de Arte en un cumpleaños" loading="lazy" class=""><img src="img/arte-3.jpg" alt="Estación de Arte en un cumpleaños" loading="lazy" class="">
+    <span class="lazo">🎁 Regalo</span><span class="vermas">Ver fotos</span></button>
+  <div class="gtxt"><h3>Estación de Arte</h3><p>Dibujan y pintan a su manera, y se llevan su obra de arte.</p><p class="valor">Suelta cuesta S/ 449<b>De regalo en Black Friday</b></p>
+  <p class="donde">Elígelo en 1 paquete:</p><div class="chips"><a href="#gran-fiesta" data-pre="gran-fiesta:arte">Gran Fiesta</a></div></div>
+</article></div>
+<div class="puntos"><button aria-label="Regalo 1"></button><button aria-label="Regalo 2"></button><button aria-label="Regalo 3"></button></div>
+<div class="tit conpj" id="paquetes"><img class="pj izq" src="img/pj-squishy.webp" alt=""><h2>Elige tu <em>paquete</em></h2><p>Tres actividades + la de regalo. Cada niño crea y se lleva algo hecho por él.</p></div>
+<nav class="menu" aria-label="Paquetes"><a href="#pet-studio-creativo">Pet Studio Creativo</a><a href="#novedad-squishy">Novedad Squishy</a><a href="#creativo-plus">Creativo Plus</a><a href="#picnic-creativo">Picnic Creativo</a><a href="#spa-creativo">Spa Creativo</a><a href="#gran-fiesta">Gran Fiesta</a></nav>
+<article class="paq rev" id="pet-studio-creativo" data-nombre="Pet Studio Creativo">
+  <div class="tag">💛 Recomendado por Miss Katty</div>
+  <div class="cinta"><div class="tira"><button data-act="pet" tabindex="0"><img src="img/pet-1.jpg" alt="Pet Studio" loading="lazy"></button><button data-act="slime" tabindex="0"><img src="img/slime-1.jpg" alt="Slime Lab" loading="lazy"></button><button data-act="arte" tabindex="0"><img src="img/arte-1.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="pet" tabindex="0"><img src="img/pet-2.jpg" alt="Pet Studio" loading="lazy"></button><button data-act="slime" tabindex="0"><img src="img/slime-2.jpg" alt="Slime Lab" loading="lazy"></button><button data-act="arte" tabindex="0"><img src="img/arte-2.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="pet" tabindex="0"><img src="img/pet-3.jpg" alt="Pet Studio" loading="lazy"></button><button data-act="slime" tabindex="0"><img src="img/slime-3.jpg" alt="Slime Lab" loading="lazy"></button><button data-act="arte" tabindex="0"><img src="img/arte-3.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="pet" tabindex="-1"><img src="img/pet-1.jpg" alt="Pet Studio" loading="lazy"></button><button data-act="slime" tabindex="-1"><img src="img/slime-1.jpg" alt="Slime Lab" loading="lazy"></button><button data-act="arte" tabindex="-1"><img src="img/arte-1.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="pet" tabindex="-1"><img src="img/pet-2.jpg" alt="Pet Studio" loading="lazy"></button><button data-act="slime" tabindex="-1"><img src="img/slime-2.jpg" alt="Slime Lab" loading="lazy"></button><button data-act="arte" tabindex="-1"><img src="img/arte-2.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="pet" tabindex="-1"><img src="img/pet-3.jpg" alt="Pet Studio" loading="lazy"></button><button data-act="slime" tabindex="-1"><img src="img/slime-3.jpg" alt="Slime Lab" loading="lazy"></button><button data-act="arte" tabindex="-1"><img src="img/arte-3.jpg" alt="Estación de Arte" loading="lazy"></button></div></div>
+  <div class="pc"><h3>Pet Studio Creativo</h3><p class="gancho">Cuidan a su mascota, crean su slime y pintan su obra</p>
+   <div class="suma"><button class="mini" data-act="pet"><img src="img/pet-1.jpg" alt="" loading="lazy"><b>Pet Studio</b></button><span class="mas">+</span><button class="mini" data-act="slime"><img src="img/slime-1.jpg" alt="" loading="lazy"><b>Slime Lab</b></button><span class="mas">+</span><button class="mini" data-act="arte"><img src="img/arte-1.jpg" alt="" loading="lazy"><b>Estación de Arte</b></button><span class="mas oro">+</span><div class="mini hueco"><span class="caja" aria-hidden="true"><i></i></span><img alt=""><b>Tu regalo</b></div></div>
+   <ul class="lista"><li><b>Pet Studio</b> Adoptan y cuidan su mascota</li><li><b>Slime Lab</b> Crean su propio slime</li><li><b>Estación de Arte</b> Dibujan y pintan</li></ul>
+  </div>
+  <div class="zona unico">
+    <p class="ztit">🎁 Tu regalo en este paquete</p>
+    <p class="zsub">Viene incluido al reservar en Black Friday</p>
+    <div class="ops" role="radiogroup" aria-label="Regalo de Pet Studio Creativo"><div class="op" data-g="bijou"><button class="elige" role="radio" aria-checked="false"><img src="img/bijou-1.jpg" alt="" loading="lazy"><span class="check">✓</span><b>Bijoutería</b><em>Crean su joyería</em><small>Suelta S/ 449</small></button><button class="ojo" data-act="bijou">Ver fotos</button></div></div>
+  </div>
+  <div class="pc">
+   <p class="casa"><b>Se llevan a casa:</b> Su mascota con su certificado y su look personalizado, su slime y su obra de arte<span class="casareg">, y lo que creen en su regalo</span>.</p>
+   <div class="precio"><div><small>Precio del paquete</small><strong>S/ 1,449</strong></div><span class="sello">+ 1 actividad<br><b>DE REGALO</b></span></div>
+   <p class="hasta">Precio y regalo para hasta 15 niños</p>
+   <p class="resumen" aria-live="polite"></p>
+   <a class="btn wsp pedir" target="_blank" rel="noopener" href="https://wa.me/51941474847?text=Hola%20Miss%20Katty%2C%20quiero%20el%20paquete%20Pet%20Studio%20Creativo%20con%20el%20regalo%20de%20Black%20Friday"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.200 15.250l-.300-.180-2.960.780.790-2.890-.190-.300A8.200 8.200 0 0 1 12 3.800zM8.500 7.300c-.200 0-.500.070-.750.350-.260.280-1 .970-1 2.360s1.020 2.740 1.160 2.930c.140.190 1.970 3.150 4.870 4.290 2.410.950 2.900.760 3.420.710.520-.050 1.680-.690 1.920-1.350.240-.660.240-1.230.170-1.350-.070-.120-.260-.190-.550-.330-.290-.140-1.680-.830-1.940-.920-.260-.100-.450-.140-.640.140-.190.290-.730.920-.900 1.110-.170.190-.330.210-.620.070-.290-.140-1.200-.440-2.290-1.410-.850-.750-1.420-1.690-1.580-1.970-.170-.290-.020-.440.120-.580.130-.130.290-.330.430-.500.140-.170.190-.290.290-.480.100-.190.050-.360-.020-.500-.070-.140-.640-1.550-.880-2.120-.230-.550-.470-.480-.640-.490z"/></svg><span>Quiero este paquete</span></a>
+  </div>
+</article><article class="paq rev" id="novedad-squishy" data-nombre="Novedad Squishy">
+  <div class="tag">✨ Novedad</div>
+  <div class="cinta"><div class="tira"><button data-act="squishy" tabindex="0"><img src="img/squishy-1.jpg" alt="Squishy Orbys Bar" loading="lazy"></button><button data-act="tote" tabindex="0"><img src="img/tote-1.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="arte" tabindex="0"><img src="img/arte-1.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="squishy" tabindex="0"><img src="img/squishy-2.jpg" alt="Squishy Orbys Bar" loading="lazy"></button><button data-act="tote" tabindex="0"><img src="img/tote-2.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="arte" tabindex="0"><img src="img/arte-2.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="squishy" tabindex="0"><img src="img/squishy-3.jpg" alt="Squishy Orbys Bar" loading="lazy"></button><button data-act="tote" tabindex="0"><img src="img/tote-3.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="arte" tabindex="0"><img src="img/arte-3.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="squishy" tabindex="-1"><img src="img/squishy-1.jpg" alt="Squishy Orbys Bar" loading="lazy"></button><button data-act="tote" tabindex="-1"><img src="img/tote-1.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="arte" tabindex="-1"><img src="img/arte-1.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="squishy" tabindex="-1"><img src="img/squishy-2.jpg" alt="Squishy Orbys Bar" loading="lazy"></button><button data-act="tote" tabindex="-1"><img src="img/tote-2.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="arte" tabindex="-1"><img src="img/arte-2.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="squishy" tabindex="-1"><img src="img/squishy-3.jpg" alt="Squishy Orbys Bar" loading="lazy"></button><button data-act="tote" tabindex="-1"><img src="img/tote-3.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="arte" tabindex="-1"><img src="img/arte-3.jpg" alt="Estación de Arte" loading="lazy"></button></div></div>
+  <div class="pc"><h3>Novedad Squishy</h3><p class="gancho">Lo más nuevo, más dos creaciones para llevar a casa</p>
+   <div class="suma"><button class="mini" data-act="squishy"><img src="img/squishy-1.jpg" alt="" loading="lazy"><b>Squishy Orbys Bar</b></button><span class="mas">+</span><button class="mini" data-act="tote"><img src="img/tote-1.jpg" alt="" loading="lazy"><b>Tote Bag Studio</b></button><span class="mas">+</span><button class="mini" data-act="arte"><img src="img/arte-1.jpg" alt="" loading="lazy"><b>Estación de Arte</b></button><span class="mas oro">+</span><div class="mini hueco"><span class="caja" aria-hidden="true"><i></i></span><img alt=""><b>Tu regalo</b></div></div>
+   <ul class="lista"><li><b>Squishy Orbys Bar</b> Arman su squishy</li><li><b>Tote Bag Studio</b> Decoran su totebag</li><li><b>Estación de Arte</b> Dibujan y pintan</li></ul>
+  </div>
+  <div class="zona">
+    <p class="ztit">🎁 Elige tu regalo</p>
+    <p class="zsub">Toca el que más va a disfrutar tu peque</p>
+    <div class="ops" role="radiogroup" aria-label="Regalo de Novedad Squishy"><div class="op" data-g="bijou"><button class="elige" role="radio" aria-checked="false"><img src="img/bijou-1.jpg" alt="" loading="lazy"><span class="check">✓</span><b>Bijoutería</b><em>Crean su joyería</em><small>Suelta S/ 449</small></button><button class="ojo" data-act="bijou">Ver fotos</button></div><div class="op" data-g="slime"><button class="elige" role="radio" aria-checked="false"><img src="img/slime-1.jpg" alt="" loading="lazy"><span class="check">✓</span><b>Slime Lab</b><em>Crean su propio slime</em><small>Suelta S/ 599</small></button><button class="ojo" data-act="slime">Ver fotos</button></div></div>
+  </div>
+  <div class="pc">
+   <p class="casa"><b>Se llevan a casa:</b> Su squishy, su totebag único y su obra de arte<span class="casareg">, y lo que creen en su regalo</span>.</p>
+   <div class="precio"><div><small>Precio del paquete</small><strong>S/ 1,249</strong></div><span class="sello">+ 1 actividad<br><b>DE REGALO</b></span></div>
+   <p class="hasta">Precio y regalo para hasta 15 niños</p>
+   <p class="resumen" aria-live="polite">Elige tu regalo y envíanos tu elección.</p>
+   <a class="btn wsp pedir" target="_blank" rel="noopener" href="https://wa.me/51941474847?text=Hola%20Miss%20Katty%2C%20quiero%20el%20paquete%20Novedad%20Squishy%20con%20el%20regalo%20de%20Black%20Friday"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.200 15.250l-.300-.180-2.960.780.790-2.890-.190-.300A8.200 8.200 0 0 1 12 3.800zM8.500 7.300c-.200 0-.500.070-.750.350-.260.280-1 .970-1 2.360s1.020 2.740 1.160 2.930c.140.190 1.970 3.150 4.870 4.290 2.410.950 2.900.760 3.420.710.520-.050 1.680-.690 1.920-1.350.240-.660.240-1.230.170-1.350-.070-.120-.260-.190-.550-.330-.290-.140-1.680-.830-1.940-.920-.260-.100-.450-.140-.640.140-.190.290-.730.920-.900 1.110-.170.190-.330.210-.620.070-.290-.140-1.200-.440-2.290-1.410-.850-.750-1.420-1.690-1.580-1.970-.170-.290-.020-.440.120-.580.130-.130.290-.330.430-.500.140-.170.190-.290.290-.480.100-.190.050-.360-.020-.500-.070-.140-.640-1.550-.880-2.120-.230-.550-.470-.480-.640-.490z"/></svg><span>Quiero este paquete</span></a>
+  </div>
+</article><article class="paq rev" id="creativo-plus" data-nombre="Creativo Plus">
+  
+  <div class="cinta"><div class="tira"><button data-act="jabones" tabindex="0"><img src="img/jabones-1.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="tote" tabindex="0"><img src="img/tote-1.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="arte" tabindex="0"><img src="img/arte-1.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="jabones" tabindex="0"><img src="img/jabones-2.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="tote" tabindex="0"><img src="img/tote-2.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="arte" tabindex="0"><img src="img/arte-2.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="jabones" tabindex="0"><img src="img/jabones-3.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="tote" tabindex="0"><img src="img/tote-3.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="arte" tabindex="0"><img src="img/arte-3.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="jabones" tabindex="-1"><img src="img/jabones-1.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="tote" tabindex="-1"><img src="img/tote-1.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="arte" tabindex="-1"><img src="img/arte-1.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="jabones" tabindex="-1"><img src="img/jabones-2.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="tote" tabindex="-1"><img src="img/tote-2.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="arte" tabindex="-1"><img src="img/arte-2.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="jabones" tabindex="-1"><img src="img/jabones-3.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="tote" tabindex="-1"><img src="img/tote-3.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="arte" tabindex="-1"><img src="img/arte-3.jpg" alt="Estación de Arte" loading="lazy"></button></div></div>
+  <div class="pc"><h3>Creativo Plus</h3><p class="gancho">Tres creaciones para llevar a casa: jabones, un bolso y una obra de arte</p>
+   <div class="suma"><button class="mini" data-act="jabones"><img src="img/jabones-1.jpg" alt="" loading="lazy"><b>Jabones Lab</b></button><span class="mas">+</span><button class="mini" data-act="tote"><img src="img/tote-1.jpg" alt="" loading="lazy"><b>Tote Bag Studio</b></button><span class="mas">+</span><button class="mini" data-act="arte"><img src="img/arte-1.jpg" alt="" loading="lazy"><b>Estación de Arte</b></button><span class="mas oro">+</span><div class="mini hueco"><span class="caja" aria-hidden="true"><i></i></span><img alt=""><b>Tu regalo</b></div></div>
+   <ul class="lista"><li><b>Jabones Lab</b> Preparan sus jabones</li><li><b>Tote Bag Studio</b> Decoran su totebag</li><li><b>Estación de Arte</b> Dibujan y pintan</li></ul>
+  </div>
+  <div class="zona">
+    <p class="ztit">🎁 Elige tu regalo</p>
+    <p class="zsub">Toca el que más va a disfrutar tu peque</p>
+    <div class="ops" role="radiogroup" aria-label="Regalo de Creativo Plus"><div class="op" data-g="bijou"><button class="elige" role="radio" aria-checked="false"><img src="img/bijou-1.jpg" alt="" loading="lazy"><span class="check">✓</span><b>Bijoutería</b><em>Crean su joyería</em><small>Suelta S/ 449</small></button><button class="ojo" data-act="bijou">Ver fotos</button></div><div class="op" data-g="slime"><button class="elige" role="radio" aria-checked="false"><img src="img/slime-1.jpg" alt="" loading="lazy"><span class="check">✓</span><b>Slime Lab</b><em>Crean su propio slime</em><small>Suelta S/ 599</small></button><button class="ojo" data-act="slime">Ver fotos</button></div></div>
+  </div>
+  <div class="pc">
+   <p class="casa"><b>Se llevan a casa:</b> Sus jabones, su totebag único y su obra de arte<span class="casareg">, y lo que creen en su regalo</span>.</p>
+   <div class="precio"><div><small>Precio del paquete</small><strong>S/ 1,199</strong></div><span class="sello">+ 1 actividad<br><b>DE REGALO</b></span></div>
+   <p class="hasta">Precio y regalo para hasta 15 niños</p>
+   <p class="resumen" aria-live="polite">Elige tu regalo y envíanos tu elección.</p>
+   <a class="btn wsp pedir" target="_blank" rel="noopener" href="https://wa.me/51941474847?text=Hola%20Miss%20Katty%2C%20quiero%20el%20paquete%20Creativo%20Plus%20con%20el%20regalo%20de%20Black%20Friday"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.200 15.250l-.300-.180-2.960.780.790-2.890-.190-.300A8.200 8.200 0 0 1 12 3.800zM8.500 7.300c-.200 0-.500.070-.750.350-.260.280-1 .970-1 2.360s1.020 2.740 1.160 2.930c.140.190 1.970 3.150 4.870 4.290 2.410.950 2.900.760 3.420.710.520-.050 1.680-.690 1.920-1.350.240-.660.240-1.230.170-1.350-.070-.120-.260-.190-.550-.330-.290-.140-1.680-.830-1.940-.920-.260-.100-.450-.140-.640.140-.190.290-.730.920-.900 1.110-.170.190-.330.210-.620.070-.290-.140-1.200-.440-2.290-1.410-.850-.750-1.420-1.690-1.580-1.970-.170-.290-.020-.440.120-.580.130-.130.290-.330.430-.500.140-.170.190-.290.290-.480.100-.190.050-.360-.020-.500-.070-.140-.640-1.550-.880-2.120-.230-.550-.470-.480-.640-.490z"/></svg><span>Quiero este paquete</span></a>
+  </div>
+</article><article class="paq rev" id="picnic-creativo" data-nombre="Picnic Creativo">
+  
+  <div class="cinta"><div class="tira"><button data-act="picnic" tabindex="0"><img src="img/picnic-1.jpg" alt="Picnic Party" loading="lazy"></button><button data-act="jabones" tabindex="0"><img src="img/jabones-1.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="arte" tabindex="0"><img src="img/arte-1.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="picnic" tabindex="0"><img src="img/picnic-2.jpg" alt="Picnic Party" loading="lazy"></button><button data-act="jabones" tabindex="0"><img src="img/jabones-2.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="arte" tabindex="0"><img src="img/arte-2.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="picnic" tabindex="0"><img src="img/picnic-3.jpg" alt="Picnic Party" loading="lazy"></button><button data-act="jabones" tabindex="0"><img src="img/jabones-3.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="arte" tabindex="0"><img src="img/arte-3.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="picnic" tabindex="-1"><img src="img/picnic-1.jpg" alt="Picnic Party" loading="lazy"></button><button data-act="jabones" tabindex="-1"><img src="img/jabones-1.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="arte" tabindex="-1"><img src="img/arte-1.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="picnic" tabindex="-1"><img src="img/picnic-2.jpg" alt="Picnic Party" loading="lazy"></button><button data-act="jabones" tabindex="-1"><img src="img/jabones-2.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="arte" tabindex="-1"><img src="img/arte-2.jpg" alt="Estación de Arte" loading="lazy"></button><button data-act="picnic" tabindex="-1"><img src="img/picnic-3.jpg" alt="Picnic Party" loading="lazy"></button><button data-act="jabones" tabindex="-1"><img src="img/jabones-3.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="arte" tabindex="-1"><img src="img/arte-3.jpg" alt="Estación de Arte" loading="lazy"></button></div></div>
+  <div class="pc"><h3>Picnic Creativo</h3><p class="gancho">Una tarde de picnic para compartir y dos actividades para crear</p>
+   <div class="suma"><button class="mini" data-act="picnic"><img src="img/picnic-1.jpg" alt="" loading="lazy"><b>Picnic Party</b></button><span class="mas">+</span><button class="mini" data-act="jabones"><img src="img/jabones-1.jpg" alt="" loading="lazy"><b>Jabones Lab</b></button><span class="mas">+</span><button class="mini" data-act="arte"><img src="img/arte-1.jpg" alt="" loading="lazy"><b>Estación de Arte</b></button><span class="mas oro">+</span><div class="mini hueco"><span class="caja" aria-hidden="true"><i></i></span><img alt=""><b>Tu regalo</b></div></div>
+   <ul class="lista"><li><b>Picnic Party</b> Picnic con juegos y snacks</li><li><b>Jabones Lab</b> Preparan sus jabones</li><li><b>Estación de Arte</b> Dibujan y pintan</li></ul>
+  </div>
+  <div class="zona">
+    <p class="ztit">🎁 Elige tu regalo</p>
+    <p class="zsub">Toca el que más va a disfrutar tu peque</p>
+    <div class="ops" role="radiogroup" aria-label="Regalo de Picnic Creativo"><div class="op" data-g="bijou"><button class="elige" role="radio" aria-checked="false"><img src="img/bijou-1.jpg" alt="" loading="lazy"><span class="check">✓</span><b>Bijoutería</b><em>Crean su joyería</em><small>Suelta S/ 449</small></button><button class="ojo" data-act="bijou">Ver fotos</button></div><div class="op" data-g="slime"><button class="elige" role="radio" aria-checked="false"><img src="img/slime-1.jpg" alt="" loading="lazy"><span class="check">✓</span><b>Slime Lab</b><em>Crean su propio slime</em><small>Suelta S/ 599</small></button><button class="ojo" data-act="slime">Ver fotos</button></div></div>
+  </div>
+  <div class="pc">
+   <p class="casa"><b>Se llevan a casa:</b> Recuerdos y fotos del picnic, sus jabones y su obra de arte<span class="casareg">, y lo que creen en su regalo</span>.</p>
+   <div class="precio"><div><small>Precio del paquete</small><strong>S/ 1,399</strong></div><span class="sello">+ 1 actividad<br><b>DE REGALO</b></span></div>
+   <p class="hasta">Precio y regalo para hasta 15 niños</p>
+   <p class="resumen" aria-live="polite">Elige tu regalo y envíanos tu elección.</p>
+   <a class="btn wsp pedir" target="_blank" rel="noopener" href="https://wa.me/51941474847?text=Hola%20Miss%20Katty%2C%20quiero%20el%20paquete%20Picnic%20Creativo%20con%20el%20regalo%20de%20Black%20Friday"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.200 15.250l-.300-.180-2.960.780.790-2.890-.190-.300A8.200 8.200 0 0 1 12 3.800zM8.500 7.300c-.200 0-.500.070-.750.350-.260.280-1 .970-1 2.360s1.020 2.740 1.160 2.930c.140.190 1.970 3.150 4.870 4.290 2.410.950 2.900.760 3.420.710.520-.050 1.680-.690 1.920-1.350.240-.660.240-1.230.170-1.350-.070-.120-.260-.190-.550-.330-.290-.140-1.680-.830-1.940-.920-.260-.100-.450-.140-.640.140-.190.290-.730.920-.900 1.110-.170.190-.330.210-.620.070-.290-.140-1.200-.440-2.290-1.410-.850-.750-1.420-1.690-1.580-1.970-.170-.290-.020-.440.120-.580.130-.130.290-.330.430-.500.140-.170.190-.290.290-.480.100-.190.050-.360-.020-.500-.070-.140-.640-1.550-.880-2.120-.230-.550-.470-.480-.640-.490z"/></svg><span>Quiero este paquete</span></a>
+  </div>
+</article><article class="paq rev" id="spa-creativo" data-nombre="Spa Creativo">
+  
+  <div class="cinta"><div class="tira"><button data-act="spa" tabindex="0"><img src="img/spa-1.jpg" alt="Spa Party" loading="lazy"></button><button data-act="jabones" tabindex="0"><img src="img/jabones-1.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="tote" tabindex="0"><img src="img/tote-1.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="spa" tabindex="0"><img src="img/spa-2.jpg" alt="Spa Party" loading="lazy"></button><button data-act="jabones" tabindex="0"><img src="img/jabones-2.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="tote" tabindex="0"><img src="img/tote-2.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="spa" tabindex="0"><img src="img/spa-3.jpg" alt="Spa Party" loading="lazy"></button><button data-act="jabones" tabindex="0"><img src="img/jabones-3.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="tote" tabindex="0"><img src="img/tote-3.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="spa" tabindex="-1"><img src="img/spa-1.jpg" alt="Spa Party" loading="lazy"></button><button data-act="jabones" tabindex="-1"><img src="img/jabones-1.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="tote" tabindex="-1"><img src="img/tote-1.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="spa" tabindex="-1"><img src="img/spa-2.jpg" alt="Spa Party" loading="lazy"></button><button data-act="jabones" tabindex="-1"><img src="img/jabones-2.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="tote" tabindex="-1"><img src="img/tote-2.jpg" alt="Tote Bag Studio" loading="lazy"></button><button data-act="spa" tabindex="-1"><img src="img/spa-3.jpg" alt="Spa Party" loading="lazy"></button><button data-act="jabones" tabindex="-1"><img src="img/jabones-3.jpg" alt="Jabones Lab" loading="lazy"></button><button data-act="tote" tabindex="-1"><img src="img/tote-3.jpg" alt="Tote Bag Studio" loading="lazy"></button></div></div>
+  <div class="pc"><h3>Spa Creativo</h3><p class="gancho">Un spa entre amigas y dos creaciones para llevar a casa</p>
+   <div class="suma"><button class="mini" data-act="spa"><img src="img/spa-1.jpg" alt="" loading="lazy"><b>Spa Party</b></button><span class="mas">+</span><button class="mini" data-act="jabones"><img src="img/jabones-1.jpg" alt="" loading="lazy"><b>Jabones Lab</b></button><span class="mas">+</span><button class="mini" data-act="tote"><img src="img/tote-1.jpg" alt="" loading="lazy"><b>Tote Bag Studio</b></button><span class="mas oro">+</span><div class="mini hueco"><span class="caja" aria-hidden="true"><i></i></span><img alt=""><b>Tu regalo</b></div></div>
+   <ul class="lista"><li><b>Spa Party</b> Mimos, mascarillas y peinados</li><li><b>Jabones Lab</b> Preparan sus jabones</li><li><b>Tote Bag Studio</b> Decoran su totebag</li></ul>
+  </div>
+  <div class="zona">
+    <p class="ztit">🎁 Elige tu regalo</p>
+    <p class="zsub">Toca el que más va a disfrutar tu peque</p>
+    <div class="ops" role="radiogroup" aria-label="Regalo de Spa Creativo"><div class="op" data-g="bijou"><button class="elige" role="radio" aria-checked="false"><img src="img/bijou-1.jpg" alt="" loading="lazy"><span class="check">✓</span><b>Bijoutería</b><em>Crean su joyería</em><small>Suelta S/ 449</small></button><button class="ojo" data-act="bijou">Ver fotos</button></div><div class="op" data-g="slime"><button class="elige" role="radio" aria-checked="false"><img src="img/slime-1.jpg" alt="" loading="lazy"><span class="check">✓</span><b>Slime Lab</b><em>Crean su propio slime</em><small>Suelta S/ 599</small></button><button class="ojo" data-act="slime">Ver fotos</button></div></div>
+  </div>
+  <div class="pc">
+   <p class="casa"><b>Se llevan a casa:</b> La experiencia del spa con sus fotos, sus jabones y su totebag único<span class="casareg">, y lo que creen en su regalo</span>.</p>
+   <div class="precio"><div><small>Precio del paquete</small><strong>S/ 1,499</strong></div><span class="sello">+ 1 actividad<br><b>DE REGALO</b></span></div>
+   <p class="hasta">Precio y regalo para hasta 15 niños</p>
+   <p class="resumen" aria-live="polite">Elige tu regalo y envíanos tu elección.</p>
+   <a class="btn wsp pedir" target="_blank" rel="noopener" href="https://wa.me/51941474847?text=Hola%20Miss%20Katty%2C%20quiero%20el%20paquete%20Spa%20Creativo%20con%20el%20regalo%20de%20Black%20Friday"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.200 15.250l-.300-.180-2.960.780.790-2.890-.190-.300A8.200 8.200 0 0 1 12 3.800zM8.500 7.300c-.200 0-.500.070-.750.350-.260.280-1 .970-1 2.360s1.020 2.740 1.160 2.930c.140.190 1.970 3.150 4.870 4.290 2.410.950 2.900.760 3.420.710.520-.050 1.680-.690 1.920-1.350.240-.660.240-1.230.170-1.350-.070-.120-.260-.190-.550-.330-.290-.140-1.680-.830-1.940-.920-.260-.100-.450-.140-.640.140-.190.290-.730.920-.900 1.110-.170.190-.330.210-.620.070-.290-.140-1.200-.440-2.290-1.410-.850-.750-1.420-1.690-1.580-1.970-.170-.290-.020-.440.120-.580.130-.130.290-.330.430-.500.140-.170.190-.290.290-.480.100-.190.050-.360-.020-.500-.070-.140-.640-1.550-.880-2.120-.230-.550-.470-.480-.640-.490z"/></svg><span>Quiero este paquete</span></a>
+  </div>
+</article><article class="paq rev" id="gran-fiesta" data-nombre="Gran Fiesta">
+  <div class="tag">🎉 La fiesta completa</div>
+  <div class="cinta"><div class="tira"><button data-act="pet" tabindex="0"><img src="img/pet-1.jpg" alt="Pet Studio" loading="lazy"></button><button data-act="picnic" tabindex="0"><img src="img/picnic-1.jpg" alt="Picnic Party" loading="lazy"></button><button data-act="slime" tabindex="0"><img src="img/slime-1.jpg" alt="Slime Lab" loading="lazy"></button><button data-act="pet" tabindex="0"><img src="img/pet-2.jpg" alt="Pet Studio" loading="lazy"></button><button data-act="picnic" tabindex="0"><img src="img/picnic-2.jpg" alt="Picnic Party" loading="lazy"></button><button data-act="slime" tabindex="0"><img src="img/slime-2.jpg" alt="Slime Lab" loading="lazy"></button><button data-act="pet" tabindex="0"><img src="img/pet-3.jpg" alt="Pet Studio" loading="lazy"></button><button data-act="picnic" tabindex="0"><img src="img/picnic-3.jpg" alt="Picnic Party" loading="lazy"></button><button data-act="slime" tabindex="0"><img src="img/slime-3.jpg" alt="Slime Lab" loading="lazy"></button><button data-act="pet" tabindex="-1"><img src="img/pet-1.jpg" alt="Pet Studio" loading="lazy"></button><button data-act="picnic" tabindex="-1"><img src="img/picnic-1.jpg" alt="Picnic Party" loading="lazy"></button><button data-act="slime" tabindex="-1"><img src="img/slime-1.jpg" alt="Slime Lab" loading="lazy"></button><button data-act="pet" tabindex="-1"><img src="img/pet-2.jpg" alt="Pet Studio" loading="lazy"></button><button data-act="picnic" tabindex="-1"><img src="img/picnic-2.jpg" alt="Picnic Party" loading="lazy"></button><button data-act="slime" tabindex="-1"><img src="img/slime-2.jpg" alt="Slime Lab" loading="lazy"></button><button data-act="pet" tabindex="-1"><img src="img/pet-3.jpg" alt="Pet Studio" loading="lazy"></button><button data-act="picnic" tabindex="-1"><img src="img/picnic-3.jpg" alt="Picnic Party" loading="lazy"></button><button data-act="slime" tabindex="-1"><img src="img/slime-3.jpg" alt="Slime Lab" loading="lazy"></button></div></div>
+  <div class="pc"><h3>Gran Fiesta</h3><p class="gancho">Adoptan a su mascota, comparten un picnic y crean su slime</p>
+   <div class="suma"><button class="mini" data-act="pet"><img src="img/pet-1.jpg" alt="" loading="lazy"><b>Pet Studio</b></button><span class="mas">+</span><button class="mini" data-act="picnic"><img src="img/picnic-1.jpg" alt="" loading="lazy"><b>Picnic Party</b></button><span class="mas">+</span><button class="mini" data-act="slime"><img src="img/slime-1.jpg" alt="" loading="lazy"><b>Slime Lab</b></button><span class="mas oro">+</span><div class="mini hueco"><span class="caja" aria-hidden="true"><i></i></span><img alt=""><b>Tu regalo</b></div></div>
+   <ul class="lista"><li><b>Pet Studio</b> Adoptan y cuidan su mascota</li><li><b>Picnic Party</b> Picnic con juegos y snacks</li><li><b>Slime Lab</b> Crean su propio slime</li></ul>
+  </div>
+  <div class="zona">
+    <p class="ztit">🎁 Elige tu regalo</p>
+    <p class="zsub">Toca el que más va a disfrutar tu peque</p>
+    <div class="ops" role="radiogroup" aria-label="Regalo de Gran Fiesta"><div class="op" data-g="bijou"><button class="elige" role="radio" aria-checked="false"><img src="img/bijou-1.jpg" alt="" loading="lazy"><span class="check">✓</span><b>Bijoutería</b><em>Crean su joyería</em><small>Suelta S/ 449</small></button><button class="ojo" data-act="bijou">Ver fotos</button></div><div class="op" data-g="arte"><button class="elige" role="radio" aria-checked="false"><img src="img/arte-1.jpg" alt="" loading="lazy"><span class="check">✓</span><b>Estación de Arte</b><em>Dibujan y pintan</em><small>Suelta S/ 449</small></button><button class="ojo" data-act="arte">Ver fotos</button></div></div>
+  </div>
+  <div class="pc">
+   <p class="casa"><b>Se llevan a casa:</b> Su mascota con certificado y look, recuerdos del picnic y su slime<span class="casareg">, y lo que creen en su regalo</span>.</p>
+   <div class="precio"><div><small>Precio del paquete</small><strong>S/ 1,799</strong></div><span class="sello">+ 1 actividad<br><b>DE REGALO</b></span></div>
+   <p class="hasta">Precio y regalo para hasta 15 niños</p>
+   <p class="resumen" aria-live="polite">Elige tu regalo y envíanos tu elección.</p>
+   <a class="btn wsp pedir" target="_blank" rel="noopener" href="https://wa.me/51941474847?text=Hola%20Miss%20Katty%2C%20quiero%20el%20paquete%20Gran%20Fiesta%20con%20el%20regalo%20de%20Black%20Friday"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.200 15.250l-.300-.180-2.960.780.790-2.890-.190-.300A8.200 8.200 0 0 1 12 3.800zM8.500 7.300c-.200 0-.500.070-.750.350-.260.280-1 .970-1 2.360s1.020 2.740 1.160 2.930c.140.190 1.970 3.150 4.870 4.290 2.410.950 2.900.760 3.420.710.520-.050 1.680-.690 1.920-1.350.240-.660.240-1.230.170-1.350-.070-.120-.260-.190-.550-.330-.290-.140-1.680-.830-1.940-.920-.260-.100-.450-.140-.640.140-.190.290-.730.920-.900 1.110-.170.190-.330.210-.620.070-.290-.140-1.200-.440-2.290-1.410-.850-.750-1.420-1.690-1.580-1.970-.170-.290-.020-.440.120-.580.130-.130.290-.330.430-.500.140-.170.190-.290.290-.480.100-.190.050-.360-.020-.500-.070-.140-.640-1.550-.880-2.120-.230-.550-.470-.480-.640-.490z"/></svg><span>Quiero este paquete</span></a>
+  </div>
+</article>
+<div class="tit"><h2>Quién cuida <em>la experiencia</em></h2></div>
+<section class="katty rev"><img src="img/katty.jpg" alt="Miss Katty acompañando a un niño" loading="lazy"><p>Somos un equipo de <b>maestras de educación inicial, dirigido por Miss Katty, maestra con más de 20 años de experiencia</b>. Adaptamos todo a la temática que elijas.</p></section>
+<div class="tit"><h2>Lo que cuentan <em>las mamás</em></h2></div>
+<div class="corre"><div class="tira"><img src="img/testi-1.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"><img src="img/testi-2.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"><img src="img/testi-3.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"><img src="img/testi-4.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"><img src="img/testi-5.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"><img src="img/testi-6.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"><img src="img/testi-7.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"><img src="img/testi-1.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"><img src="img/testi-2.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"><img src="img/testi-3.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"><img src="img/testi-4.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"><img src="img/testi-5.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"><img src="img/testi-6.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"><img src="img/testi-7.jpg" alt="Mensaje de una mamá por WhatsApp" loading="lazy"></div></div>
+<section class="reserva rev" id="reserva"><h2>Reserva con regalo hasta el 30 de noviembre</h2><p>Separa tu fecha de enero o febrero con S/ 100. Luego, 50 % una semana antes y 50 % el día del evento, antes de empezar.</p><a class="btn wsp" target="_blank" rel="noopener" href="https://wa.me/51941474847?text=Hola%20Miss%20Katty%2C%20quiero%20informaci%C3%B3n%20del%20regalo%20de%20Black%20Friday"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.200 15.250l-.300-.180-2.960.780.790-2.890-.190-.300A8.200 8.200 0 0 1 12 3.800zM8.500 7.300c-.200 0-.500.070-.750.350-.260.280-1 .970-1 2.360s1.020 2.740 1.160 2.930c.140.190 1.970 3.150 4.870 4.290 2.410.950 2.900.760 3.420.710.520-.050 1.680-.690 1.920-1.350.240-.660.240-1.230.170-1.350-.070-.120-.260-.190-.550-.330-.290-.140-1.680-.830-1.940-.920-.260-.100-.450-.140-.640.140-.190.290-.730.920-.900 1.110-.170.190-.330.210-.620.070-.290-.140-1.200-.440-2.290-1.410-.850-.750-1.420-1.690-1.580-1.970-.170-.290-.020-.440.120-.580.130-.130.290-.330.430-.500.140-.170.190-.290.290-.480.100-.190.050-.360-.020-.500-.070-.140-.640-1.550-.880-2.120-.230-.550-.470-.480-.640-.490z"/></svg><span>Escríbenos 941474847</span></a></section>
+<div class="tit"><h2>Preguntas <em>frecuentes</em></h2></div>
+<div class="faq">
+<details><summary>¿El precio del paquete cambia?</summary><p>No. Pagas el precio del paquete y sumas la actividad de regalo.</p></details>
+<details><summary>¿Para qué fechas vale?</summary><p>Para cumpleaños de enero y febrero de 2027, sujeto a disponibilidad. La reserva se hace del 27 al 30 de noviembre de 2026.</p></details>
+<details><summary>¿Y si van más de 15 niños?</summary><p>El precio y el regalo son para hasta 15 niños. Los niños adicionales se cotizan aparte.</p></details>
+<details><summary>¿Cuánto dura?</summary><p>Como son cuatro actividades, coordinamos la duración contigo al reservar.</p></details>
+<details><summary>¿Incluye movilidad?</summary><p>Solo dentro de Ica Cercado. Fuera del cercado, se coordina aparte.</p></details>
+</div>
+</main>
+<footer>Promoción válida para reservas del 27 al 30 de noviembre de 2026, para cumpleaños en enero y febrero de 2027, sujeto a disponibilidad. Aplica solo a los paquetes de esta página; no se suma a actividades sueltas ni a "Arma tu paquete". El regalo es una actividad a elegir entre las opciones de cada paquete, para hasta 15 niños. Los S/ 100 de reserva no se devuelven; si no puedes celebrar en la fecha elegida, puedes posponer a otra fecha libre y tus pagos se mantienen. Las imágenes son referenciales.</footer>
+</div>
+<div class="fija"><a target="_blank" rel="noopener" href="https://wa.me/51941474847?text=Hola%20Miss%20Katty%2C%20quiero%20informaci%C3%B3n%20del%20regalo%20de%20Black%20Friday"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.200 15.250l-.300-.180-2.960.780.790-2.890-.190-.300A8.200 8.200 0 0 1 12 3.800zM8.500 7.300c-.200 0-.500.070-.750.350-.260.280-1 .970-1 2.360s1.020 2.740 1.160 2.930c.140.190 1.970 3.150 4.870 4.290 2.410.950 2.900.760 3.420.710.520-.050 1.680-.690 1.920-1.350.240-.660.240-1.230.170-1.350-.070-.120-.260-.190-.550-.330-.290-.140-1.680-.830-1.940-.920-.260-.100-.450-.140-.640.140-.190.290-.730.920-.900 1.110-.170.190-.330.210-.620.070-.290-.140-1.200-.440-2.290-1.410-.850-.750-1.420-1.690-1.580-1.970-.170-.290-.020-.440.120-.580.130-.130.290-.330.430-.500.140-.170.190-.290.290-.480.100-.190.050-.360-.020-.500-.070-.140-.640-1.550-.880-2.120-.230-.550-.470-.480-.640-.490z"/></svg><span>Reservar Black Friday</span></a></div>
+<div id="vis" role="dialog" aria-modal="true" aria-label="Fotos"><button class="x" aria-label="Cerrar">✕</button><button class="a" aria-label="Anterior">‹</button><button class="s" aria-label="Siguiente">›</button><div class="gal-st"></div><p></p></div>
+<script>
+const ACT={"pet": {"n": "Pet Studio", "d": "Adoptan y cuidan su mascota", "f": ["pet-1.jpg", "pet-2.jpg", "pet-3.jpg"]}, "slime": {"n": "Slime Lab", "d": "Crean su propio slime", "f": ["slime-1.jpg", "slime-2.jpg", "slime-3.jpg"]}, "arte": {"n": "Estación de Arte", "d": "Dibujan y pintan", "f": ["arte-1.jpg", "arte-2.jpg", "arte-3.jpg"]}, "squishy": {"n": "Squishy Orbys Bar", "d": "Arman su squishy", "f": ["squishy-1.jpg", "squishy-2.jpg", "squishy-3.jpg"]}, "tote": {"n": "Tote Bag Studio", "d": "Decoran su totebag", "f": ["tote-1.jpg", "tote-2.jpg", "tote-3.jpg"]}, "jabones": {"n": "Jabones Lab", "d": "Preparan sus jabones", "f": ["jabones-1.jpg", "jabones-2.jpg", "jabones-3.jpg"]}, "picnic": {"n": "Picnic Party", "d": "Picnic con juegos y snacks", "f": ["picnic-1.jpg", "picnic-2.jpg", "picnic-3.jpg"]}, "spa": {"n": "Spa Party", "d": "Mimos, mascarillas y peinados", "f": ["spa-1.jpg", "spa-2.jpg", "spa-3.jpg"]}, "bijou": {"n": "Bijoutería", "d": "Crean su joyería", "f": ["bijou-1.jpg", "bijou-2.jpg", "bijou-3.jpg"]}}, INICIO=new Date('2026-11-27T00:00:00-05:00'), FIN=new Date('2026-11-30T23:59:59-05:00');
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* reloj real: la reserva con regalo cierra el 30 nov 23:59 (hora de Peru). ?fin=1 muestra la pagina cerrada */
+function reloj(){const ahora=new Date(), r=FIN-ahora;
+ if(r<=0||location.search.includes('fin=1')){document.body.classList.add('termino');$('.fija a span').textContent='Escríbenos por WhatsApp';return}
+ const t=$('#reloj'); if(ahora<INICIO){t.textContent='27 al 30 nov';return}
+ const s=Math.floor(r/1000),d=Math.floor(s/86400),p=n=>String(n).padStart(2,'0');
+ t.textContent=(d?d+'d ':'')+p(Math.floor(s%86400/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);}
+reloj();setInterval(reloj,1000);
+function confeti(x,y,n){if(quieto)return;const c=['#F2C96B','#DE6A63','#2B8A86','#F29B5C','#55D6CE'];
+ for(let i=0;i<n;i++){const e=document.createElement('i');e.className='confeti';e.style.cssText=`left:${x}px;top:${y}px;background:${c[i%5]}`;document.body.appendChild(e);
+  const a=Math.random()*Math.PI*2,v=60+Math.random()*150;
+  e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v-70}px) rotate(${Math.random()*500}deg)`,opacity:1,offset:.55},{transform:`translate(${Math.cos(a)*v*1.2}px,${Math.sin(a)*v+130}px) rotate(${Math.random()*800}deg)`,opacity:0}],{duration:1300+Math.random()*500,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>e.remove();}}
+/* caja de la portada */
+const escena=$('.escena');
+function abrir(){if(escena.classList.contains('abierto'))return;escena.classList.add('abierto');const r=$('.regalo').getBoundingClientRect();confeti(r.left+r.width/2,r.top+30,60)}
+$('.regalo').onclick=()=>{if(escena.classList.contains('abierto')){const r=$('.regalo').getBoundingClientRect();confeti(r.left+r.width/2,r.top+30,40)}else abrir()};
+setTimeout(abrir,1100);
+/* aparecer al bajar + personajes */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add(e.target.classList.contains('tit')?'entra':'ya');io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -8% 0px'});
+$$('.rev,.tit').forEach(e=>io.observe(e));
+/* fotos de regalo que cambian */
+$$('.gfoto').forEach((g,n)=>{const f=$$('img',g);let i=0;if(!quieto)setInterval(()=>{f[i].classList.remove('on');i=(i+1)%f.length;f[i].classList.add('on')},2800+n*250)});
+/* puntos del escaparate */
+const fila=$('.regalos'),cards=$$('.gcard',fila),pts=$$('.puntos button');
+const marca=()=>{const m=fila.getBoundingClientRect(),c=m.left+m.width/2;let k=0,d=1e9;cards.forEach((x,i)=>{const r=x.getBoundingClientRect(),q=Math.abs(r.left+r.width/2-c);if(q<d){d=q;k=i}});pts.forEach((p,i)=>p.classList.toggle('on',i===k))};
+fila.addEventListener('scroll',marca,{passive:true});marca();
+/* un deslizamiento = pasa solo a la tarjeta vecina (mismo gesto del catálogo grande) */
+(function(){let anim=0,down=false,hor=null,sx=0,sy=0,sl=0,t0=0,i0=0,dx=0,arrastro=false;
+ const destinos=()=>cards.map(c=>c.offsetLeft-cards[0].offsetLeft);
+ const actual=()=>{const o=destinos();let i=0,m=1e9;o.forEach((v,k)=>{const d=Math.abs(v-fila.scrollLeft);if(d<m){m=d;i=k}});return i};
+ function irA(x){const x0=fila.scrollLeft,id=++anim,dur=quieto?1:340;let ini=null;fila.style.scrollSnapType='none';
+  const fin=()=>{if(id!==anim)return;fila.scrollLeft=x;fila.style.scrollSnapType='';marca()};
+  (function p(t){if(id!==anim)return;if(!ini)ini=t;const k=Math.min((t-ini)/dur,1);fila.scrollLeft=x0+(x-x0)*(1-Math.pow(1-k,3));if(k<1)requestAnimationFrame(p);else fin()})(performance.now());
+  setTimeout(fin,dur+300)}
+ pts.forEach((p,i)=>p.onclick=()=>irA(destinos()[i]));
+ fila.addEventListener('touchstart',e=>{if(e.touches.length!==1){down=false;return}down=true;hor=null;dx=0;arrastro=false;sx=e.touches[0].clientX;sy=e.touches[0].clientY;sl=fila.scrollLeft;t0=Date.now();anim++;i0=actual();fila.style.scrollSnapType='none'},{passive:true});
+ fila.addEventListener('touchmove',e=>{if(e.touches.length>1){down=false;fila.style.scrollSnapType='';return}if(!down)return;dx=e.touches[0].clientX-sx;const dy=e.touches[0].clientY-sy;
+  if(hor===null&&(Math.abs(dx)>6||Math.abs(dy)>6))hor=Math.abs(dx)>Math.abs(dy);
+  if(hor){arrastro=true;if(e.cancelable)e.preventDefault();const o=destinos();fila.scrollLeft=Math.max(o[Math.max(0,i0-1)],Math.min(o[Math.min(o.length-1,i0+1)],sl-dx))}},{passive:false});
+ const soltar=()=>{if(!down)return;down=false;const o=destinos();let paso=0;
+  if(hor){const v=Math.abs(dx)/Math.max(1,Date.now()-t0);if(Math.abs(dx)>40||v>.3)paso=dx<0?1:-1}
+  irA(o[Math.max(0,Math.min(o.length-1,i0+paso))])};
+ fila.addEventListener('touchend',soltar,{passive:true});fila.addEventListener('touchcancel',soltar,{passive:true});
+ /* deslizar no debe contar como toque en la foto */
+ fila.addEventListener('click',e=>{if(arrastro){arrastro=false;e.preventDefault();e.stopPropagation()}},true);
+ addEventListener('resize',()=>{fila.scrollLeft=destinos()[actual()]});
+})();
+/* cintas que corren solas: si el dedo (o su inercia) las mueve, esperan y siguen desde ahí, sin tirones */
+$$('.cinta,.corre').forEach((c,n)=>{if(quieto)return;const dir=n%2?-1:1;let pos=0,puesto=0,quieta=-1e9,toca=false,vis=false,antes=0,listo=false;
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+ c.addEventListener('touchstart',()=>toca=true,{passive:true});
+ ['touchend','touchcancel'].forEach(ev=>c.addEventListener(ev,()=>{toca=false;quieta=performance.now()},{passive:true}));
+ (function paso(t){const dt=antes?Math.min(.1,(t-antes)/1000):0;antes=t;const per=c.scrollWidth/2;
+  if(vis&&per>c.clientWidth/2){let x=c.scrollLeft;
+   if(!listo){listo=true;c.scrollLeft=dir<0?per-1:1;x=pos=puesto=c.scrollLeft}
+   if(Math.abs(x-puesto)>1.5)quieta=t;
+   if(toca||t-quieta<1400)pos=x;
+   else{pos+=dir*28*dt;if(pos>=per)pos-=per;else if(pos<=0)pos+=per;c.scrollLeft=pos}
+   puesto=c.scrollLeft}
+  requestAnimationFrame(paso)})(0)});
+/* elegir el regalo */
+const fija=$('.fija a');
+const wa=t=>'https://wa.me/51941474847?text='+encodeURIComponent(t);
+function elegir(card,g,fiesta){const zona=$('.zona',card),nombre=card.dataset.nombre,a=ACT[g];
+ $$('.op',card).forEach(o=>$('.elige',o).setAttribute('aria-checked',o.dataset.g===g));
+ zona.classList.toggle('elegido',$$('.op',card).length>1);
+ const h=$('.hueco',card);h.classList.remove('lleno');void h.offsetWidth;h.classList.add('lleno');
+ $('img',h).src='img/'+a.f[0];$('b',h).textContent=a.n;
+ const url=wa(`Hola Miss Katty, quiero el paquete ${nombre} y elijo de regalo ${a.n} (Black Friday)`);
+ $('.pedir',card).href=url;$('.resumen',card).textContent='Tu elección: '+nombre+' + '+a.n+' de regalo 🎁';
+ if(fiesta){fija.href=url;
+  const r=$('.hueco',card).getBoundingClientRect();confeti(r.left+r.width/2,r.top+r.height/2,26)}}
+$$('.paq').forEach(card=>{const ops=$$('.op',card);ops.forEach(o=>$('.elige',o).onclick=()=>elegir(card,o.dataset.g,true));
+ if(ops.length===1){new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){elegir(card,ops[0].dataset.g,false);ob.disconnect()}},{threshold:.8}).observe($('.suma',card))}});
+$$('[data-pre]').forEach(a=>a.addEventListener('click',()=>{const [p,g]=a.dataset.pre.split(':');elegir(document.getElementById(p),g,true)}));
+/* menu: marca el paquete que se esta mirando */
+const menu=$('.menu'),links=$$('a',menu);
+const ob=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;links.forEach(l=>{const on=l.hash==='#'+e.target.id;l.classList.toggle('on',on);if(on)menu.scrollTo({left:l.offsetLeft-menu.clientWidth/2+l.offsetWidth/2,behavior:'smooth'})})}),{rootMargin:'-45% 0px -50% 0px'});
+$$('.paq').forEach(p=>ob.observe(p));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const d=$(a.getAttribute('href'));if(d)d.scrollIntoView({behavior:quieto?'auto':'smooth'})});
+/* visor de fotos: carrusel */
+const vis=$('#vis'),gst=$('.gal-st',vis);let n=0,gi=0,nom='',vuelve=null,movio=false,gx=null;
+function pinta(){$$('.gal-i',gst).forEach((it,k)=>{let d=((k-gi)%n+n)%n;if(d>n/2)d-=n;it.className='gal-i '+(d===0?'c':d===-1?'l':d===1?'r':'h')});$('p',vis).textContent=nom+' · '+(gi+1)+' / '+n}
+const mueve=d=>{if(n>1){gi=(gi+d+n)%n;pinta()}};
+const cierra=()=>{vis.classList.remove('on');gst.innerHTML='';document.body.style.overflow='';if(vuelve)vuelve.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];
+ /* abre en la foto que se estaba viendo */
+ const im=$('img.on',b)||$('img',b),en=im?a.f.indexOf((im.getAttribute('src')||'').replace('img/','')):0;
+ n=a.f.length;gi=Math.max(0,en);nom=a.n;vuelve=b;
+ gst.innerHTML=a.f.map((f,k)=>`<div class="gal-i h" data-k="${k}"><img src="img/${f}" alt="${a.n}" draggable="false"></div>`).join('');
+ vis.classList.add('on');document.body.style.overflow='hidden';pinta();$('.x',vis).focus({preventScroll:true})});
+$('.x',vis).onclick=cierra;$('.a',vis).onclick=()=>mueve(-1);$('.s',vis).onclick=()=>mueve(1);
+gst.addEventListener('pointerdown',e=>{gx=e.clientX;movio=false});
+addEventListener('pointerup',e=>{if(gx===null)return;const d=e.clientX-gx;gx=null;if(Math.abs(d)>40){movio=true;mueve(d<0?1:-1)}});
+addEventListener('pointercancel',()=>gx=null);
+vis.addEventListener('click',e=>{if(movio){movio=false;return}const it=e.target.closest('.gal-i');
+ if(it){if(!it.classList.contains('c')){gi=+it.dataset.k;pinta()}}else if(e.target===vis||e.target===gst)cierra()});
+document.addEventListener('keydown',e=>{if(!vis.classList.contains('on'))return;if(e.key==='Escape')cierra();if(e.key==='ArrowLeft')mueve(-1);if(e.key==='ArrowRight')mueve(1)});
+/* fondo: destellos y regalitos que caen despacio */
+(function(){if(quieto)return;const c=$('#fondo'),x=c.getContext('2d');let W,H,P;
+ const ini=()=>{W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:34},(_,i)=>({x:Math.random()*W,y:Math.random()*H,r:i%9===0?15:1+Math.random()*2.2,v:.12+Math.random()*.35,f:Math.random()*6}))};
+ ini();addEventListener('resize',ini);
+ (function p(t){x.clearRect(0,0,W,H);P.forEach(q=>{q.y+=q.v;if(q.y>H+20){q.y=-20;q.x=Math.random()*W}x.globalAlpha=.25+.3*Math.abs(Math.sin(t/900+q.f));
+  if(q.r>10){x.font=q.r+'px serif';x.fillText('🎁',q.x,q.y)}else{x.fillStyle=['#DE6A63','#F2C96B','#2B8A86'][Math.floor(q.f)%3];x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill()}});requestAnimationFrame(p)})(0)})();
+</script></body></html>
