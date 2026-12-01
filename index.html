@@ -1,5 +1,11 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><link rel="preload" as="image" href="hero/mesa-IMG_1926.jpg?v=1795153682" fetchpriority="high"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><style>
+html.pc-carga{background:linear-gradient(120deg,#FFF3EF 0%,#D4F0EC 70%,#AEE3DD 100%) fixed;min-height:100%}
+html.pc-carga body{visibility:hidden}
+html.pc-carga::after{content:"";position:fixed;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#E06A62;box-shadow:-24px 0 0 #2B8A86,24px 0 0 #FFD86B;animation:pcpulso .9s ease-in-out infinite alternate}
+@keyframes pcpulso{from{opacity:.35}to{opacity:1}}
+</style>
+<script>if(window.matchMedia&&matchMedia('(min-width:1000px)').matches){document.documentElement.classList.add('pc-carga');setTimeout(function(){document.documentElement.classList.remove('pc-carga')},5000)}</script><link rel="preload" as="image" href="hero/mesa-IMG_1926.jpg?v=1795153682" fetchpriority="high"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Cumpleaños creativos · Miss Katty Land</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>:root{--rosa:#DE6A63;--morado:#2B8A86;--crema:#aee3dd;--amarillo:#F2C96B;--texto:#4a3a3a;--suave:#7a6a68;--verde:#1f9d6b}
@@ -1735,5 +1741,9 @@ function modelo(){
  function ir(){comun();modelo();dispatchEvent(new Event('resize'))}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ir);else ir();
 })();
+</script>
+<script>
+(function(){function ver(){document.documentElement.classList.remove('pc-carga')}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ver);else ver()})();
 </script>
 </body></html>
