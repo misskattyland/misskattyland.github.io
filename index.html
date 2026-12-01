@@ -901,4 +901,839 @@ addEventListener('DOMContentLoaded',function(){
  else{portada.addEventListener('load',liberar);portada.addEventListener('error',liberar);setTimeout(liberar,8000)}
 })();
 </script>
+<style>
+@media (min-width:1000px){
+ :root{--ancho:1180px;--lado:max(32px,calc((100vw - var(--ancho))/2));--foto:min(470px,38vw);--texto:min(600px,calc(100vw - var(--foto) - var(--lado) - 24px - 48px))}
+ body.pc .sec>.w{max-width:var(--ancho)}
+ body.pc .sec h2{font-size:42px;line-height:1.1}
+ body.pc .sec p.sub,body.pc .sec>.w>p.sub{font-size:18px}
+
+ /* menú: logo - secciones - WhatsApp */
+ body.pc header.top nav{max-width:var(--ancho);margin:0 auto;display:flex;align-items:center;justify-content:center;gap:34px;height:68px;padding:0 20px;overflow:visible}
+ body.pc header.top nav a{font-size:17px}
+ body.pc header.top .pc-logo{margin-right:auto;padding:0}
+ body.pc header.top .pc-logo img{height:50px;width:auto;display:block}
+ body.pc header.top .pc-wa{margin-left:auto;background:#25D366;color:#fff;border-radius:999px;padding:11px 20px;font-weight:800}
+
+ /* portada partida: texto a la izquierda, foto a la derecha (sin ampliarla de más) */
+ body.pc .him{height:min(620px,calc(100vh - 100px));min-height:540px;background:linear-gradient(120deg,#FFF3EF 0%,#D4F0EC 70%,#AEE3DD 100%)}
+ body.pc .him .him-bg{left:auto;right:max(24px,calc((100vw - var(--ancho))/2));top:24px;bottom:24px;width:var(--foto);border-radius:28px;overflow:hidden;box-shadow:0 18px 44px rgba(20,70,66,.25)}
+ body.pc .him .him-vel{display:none}
+ body.pc .him .him-top{position:absolute;z-index:3;left:auto;right:max(40px,calc((100vw - var(--ancho))/2 + 16px));top:40px;width:auto;padding:0;margin:0}
+ body.pc .him .him-logo{display:none}
+ body.pc .him .him-txt{position:absolute;z-index:3;left:max(32px,calc((100vw - var(--ancho))/2));right:auto;top:70px;bottom:auto;width:var(--texto);padding:0;margin:0;text-align:left}
+ body.pc .him .him-txt h1{color:#11615D;font-size:clamp(46px,4.6vw,66px);line-height:1.02;text-shadow:none}
+ body.pc .him .him-txt h1 em{display:block;color:#E06A62;font-size:clamp(52px,5.3vw,76px)}
+ body.pc .him .him-txt p{color:#3d302e;font-size:clamp(17px,1.5vw,21px);line-height:1.45;max-width:520px;margin-top:16px;text-shadow:none}
+ body.pc .him .him-cif{position:absolute;z-index:3;left:max(32px,calc((100vw - var(--ancho))/2));right:auto;bottom:100px;top:auto;width:var(--texto);margin:0;padding:0}
+ body.pc .him .him-ctl{position:absolute;z-index:3;left:max(32px,calc((100vw - var(--ancho))/2));right:auto;bottom:36px;width:var(--texto);margin:0;padding:0;color:#11615D}
+ body.pc .him .him-ctl *{color:#11615D}
+ body.pc .him .him-linea{background:rgba(17,97,93,.25)} body.pc .him .him-linea i{background:#11615D}
+ body.pc .him .him-b{background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+
+ /* Miss Katty: foto a un lado, presentación al otro */
+ body.pc .pres-w{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-top:34px;padding-bottom:20px}
+ body.pc .pres-foto{position:static!important;margin:0!important;width:auto!important;transform:none!important}
+ body.pc .pres-foto img{width:100%!important;height:auto!important;transform:none!important;opacity:1!important;border-radius:28px}
+ body.pc .presenta-card{margin:0!important;transform:none!important;padding:34px}
+ body.pc .presenta-card .presenta{font-size:23px;line-height:1.55}
+
+ /* paquetes: el recomendado a lo ancho y los demás de tres en tres */
+ body.pc #paquetes.w{max-width:var(--ancho)}
+ body.pc #paquetes>section{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:none;align-items:stretch}
+ body.pc #paquetes>section>h2,body.pc #paquetes>section>p{grid-column:1/-1;text-align:center;margin:0}
+ body.pc #paquetes article.pk{margin:0;display:flex;flex-direction:column}
+ body.pc #paquetes article.pk .pie{margin-top:auto}
+ body.pc #paquetes article.pk:not(.rec) .row{flex-direction:column;align-items:flex-start;gap:2px}
+ body.pc #paquetes article.pk:not(.rec) h3{font-size:25px}
+ body.pc #paquetes article.pk.rec{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr;column-gap:36px;grid-auto-flow:row dense;align-content:center;padding:24px 30px}
+ body.pc #paquetes article.pk.rec>*{grid-column:1}
+ body.pc #paquetes article.pk.rec>.banner{grid-column:1/-1}
+ body.pc #paquetes article.pk.rec>.minis{grid-column:2;grid-row:2/span 5;align-self:center}
+ body.pc #paquetes article.pk.rec>h4:first-of-type{display:none}
+
+ /* arma tu paquete: lista a un lado, total siempre visible al otro */
+ body.pc #arma.w{max-width:var(--ancho)}
+ body.pc #arma>section{display:grid;grid-template-columns:1fr 340px;column-gap:32px;max-width:none;align-items:start}
+ body.pc #arma>section>*{grid-column:1/-1}
+ body.pc #arma #picks{grid-column:1;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+ body.pc #arma #picks label.pick{margin:0}
+ body.pc #arma #calc{grid-column:2;position:sticky;top:96px;align-self:start;margin:0;font-size:19px;line-height:1.6}
+
+ /* preguntas en dos columnas */
+ body.pc #preguntas.w{max-width:var(--ancho)}
+ body.pc #preguntas>section{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;max-width:none;align-items:start}
+ body.pc #preguntas>section>h2{grid-column:1/-1;text-align:center}
+ body.pc #preguntas details{margin:0}
+
+ /* WhatsApp: botón en la esquina, sin la franja */
+ body.pc .wa{left:auto;right:24px;bottom:24px;width:auto;padding:0;background:none!important;box-shadow:none;pointer-events:none}
+ body.pc .wa::before,body.pc .wa::after{display:none}
+ body.pc .wa{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+ body.pc.pc-bajo .wa{opacity:1;visibility:visible}
+ body.pc .wa a{pointer-events:auto;width:auto;margin:0;padding:13px 22px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+ /* actividades: encabezados */
+ body.pc .gfila{max-width:none}
+ body.pc .gfila .corre{display:none}
+ body.pc .gfila .arr{transform:none!important;transition:none!important}
+ body.pc .gfila.cor{overflow:visible}
+ body.pc .gfila .acard{transform:none!important;opacity:1!important;filter:none}
+ body.pc .gfila .acard::after,body.pc .gfila .fantasma{display:none!important}
+
+ /* fotos fijas (galería) en lugar de la cinta que corre */
+ .pc-gal{display:flex;flex-direction:column;gap:8px}
+ .pc-gal .pc-main{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;border-radius:18px;display:block;cursor:zoom-in}
+ .pc-minis{display:flex;gap:8px}
+ .pc-minis img{width:74px!important;height:74px!important;object-fit:cover;border-radius:12px;cursor:pointer;opacity:.6;border:3px solid transparent}
+ .pc-minis img.on{opacity:1;border-color:#E06A62}
+ /* círculos de "Incluye" quietos y todos a la vista */
+ .pc-inc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}
+ .pc-inc .inc-i{width:auto!important;margin:0!important}
+ .pc-inc .inc-f{width:92px;height:92px;margin:0 auto}
+}
+
+@media (min-width:1000px){
+ /* en actividades y paquetes cada cosa tiene su botón: el de la esquina se guarda para no tapar (el del menú sigue) */
+ body.pc.pc-sinwa .wa{opacity:0!important;visibility:hidden!important}
+ /* ---------- ACTIVIDADES: pestañas + lista + detalle ---------- */
+ body.pc .atajos,body.pc .ptos{display:none!important}
+ /* las filas originales quedan fuera de la vista (no "display:none": su código necesita medirlas y daba errores) */
+ body.pc .gfila{position:absolute!important;left:-20000px;top:0;width:1180px;visibility:hidden;pointer-events:none;margin:0!important}
+ body.pc .gfila .sl,body.pc .gfila .lado{display:none!important}
+ .ex{margin:26px auto 10px;text-align:left}
+ /* categorías como TARJETAS centradas (las del catálogo de celular): foto, nombre y cuántas actividades tienen */
+ .ex-tabs{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:20px;margin-bottom:22px}
+ .ex-tabs button{width:232px;display:flex;flex-direction:column;padding:0;overflow:hidden;background:#fff;border:3px solid #fff;border-radius:22px;cursor:pointer;font-family:Nunito,sans-serif;box-shadow:0 8px 20px rgba(20,70,66,.13);transition:transform .2s,box-shadow .2s,border-color .2s}
+ .ex-tabs button img{width:100%;height:168px!important;object-fit:cover;object-position:50% 28%;display:block}
+ .ex-tabs button b{display:flex;align-items:center;justify-content:center;flex:1;min-height:46px;padding:10px 10px 2px;font:800 17px/1.2 'Baloo 2',sans-serif;color:#11615D;text-align:center}
+ .ex-tabs button small{display:block;padding:0 10px 12px;font:800 19px Nunito,sans-serif;color:#E06A62;text-align:center}
+ .ex-tabs button:hover{transform:translateY(-5px);box-shadow:0 16px 30px rgba(20,70,66,.2)}
+ .ex-tabs button.on{border-color:#E06A62;box-shadow:0 14px 30px rgba(224,106,98,.3);transform:translateY(-5px)}
+ .ex-tabs button.on small{background:#E06A62;color:#fff;padding-top:7px;padding-bottom:8px}
+ .ex-tabs button.on b{padding-bottom:8px}
+ .ex-sub{text-align:center;color:#6d5f5d;font-size:17px;margin:-8px 0 18px}
+ .ex-cuerpo{display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start}
+ .ex-lista{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px 6px 2px 2px;scrollbar-width:thin}
+ .ex-item{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;text-align:left;border:2px solid transparent;background:rgba(255,255,255,.72);border-radius:16px;padding:7px 10px 7px 7px;cursor:pointer;font-family:Nunito,sans-serif;transition:background .2s,border-color .2s}
+ .ex-item img{width:58px;height:58px!important;object-fit:cover;object-position:50% 25%;border-radius:12px}
+ .ex-item b{display:block;font-size:15px;line-height:1.2;color:#11615D}
+ .ex-item span{display:block;font-size:14px;font-weight:800;color:#E06A62;margin-top:2px}
+ .ex-item:hover{background:#fff}
+ .ex-item.on{background:#fff;border-color:#E06A62;box-shadow:0 6px 16px rgba(20,70,66,.14)}
+ .ex-panel{background:#fff;border-radius:28px;box-shadow:0 14px 36px rgba(20,70,66,.13);padding:26px;display:grid;grid-template-columns:1.02fr 1fr;gap:28px;align-items:start;min-height:560px}
+ .ex-panel.entra{animation:exEntra .35s ease}
+ @keyframes exEntra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+ @media (prefers-reduced-motion:reduce){.ex-panel.entra{animation:none}}
+ .ex-izq{position:sticky;top:90px}
+ .ex-izq .pc-main{aspect-ratio:4/3;max-height:max(220px,calc(100vh - 495px))}
+ .ex-izq .pc-minis img{width:64px!important;height:64px!important}
+ .ex-izq .pie{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:16px 0 0;border:0;padding:0}
+ .ex-izq .pie .price{font:800 46px/1.1 'Baloo 2',sans-serif;color:#E06A62}
+ .ex-izq .pie .ninos{font-weight:800;color:#2B8A86;background:#fff3ef;border-radius:999px;padding:6px 14px}
+ .ex-izq .pie .muted{font-size:14px}
+ .ex-pedir{display:block;margin-top:16px;text-align:center;background:#25D366;color:#fff!important;border-radius:999px;padding:15px;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 4px 0 #1da851;transition:transform .12s,box-shadow .12s}
+ .ex-pedir:hover{transform:translateY(-2px);box-shadow:0 6px 0 #1da851}
+ .ex-der .card{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:none!important;width:auto;zoom:1}
+ .ex-der .card::before,.ex-der .card::after{display:none!important}
+ .ex-der h3{font-size:34px;line-height:1.12;margin:6px 0}
+ .ex-der .gancho{font-size:18px}
+ .ex-der .v2t{font-size:16.5px;line-height:1.55;margin-top:8px}
+ .ex-der .v2ll{background:#fff3ef;border-radius:14px;padding:11px 14px;line-height:1.5;margin-top:12px}
+ .ex-der .v2ll b{display:block;font:800 19px 'Baloo 2',sans-serif;color:#c9534d}
+ .ex-der .v2exp{background:#E06A62;color:#fff;border-radius:14px;padding:12px 14px;font-weight:700;margin-top:12px;line-height:1.45}
+ .ex-der .v2exp b{display:block;font:800 20px 'Baloo 2',sans-serif;color:#FFE9A8}
+ .ex-der .v2nota{margin-top:10px;background:#fffaec;border-radius:10px;padding:9px 12px;font-size:15px}
+ .ex-der .v2inc{margin:18px 0 8px}
+ .ex-der .pc-inc{background:#fff7f3;border:2px dashed #f1c9c0;border-radius:16px;padding:14px 8px}
+ .ex-der .pc-inc .inc-f{width:78px;height:78px}
+ .ex-der .mejoras{margin-top:16px}
+ .ex-ir{margin-top:10px;border:0;border-radius:999px;background:#11615D;color:#fff;font:800 15px Nunito,sans-serif;padding:10px 18px;cursor:pointer}
+
+ /* ---------- PAQUETES: foto grande, lista de lo que incluye y botón propio ---------- */
+ body.pc #paquetes>section{gap:24px}
+ body.pc #paquetes article.pk{padding:0!important;overflow:hidden;border-radius:26px;background:#fff;transition:transform .2s,box-shadow .2s}
+ body.pc #paquetes article.pk:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(20,70,66,.2)!important}
+ .pk-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;height:190px}
+ .pk-fotos button{border:0;padding:0;cursor:pointer;overflow:hidden;background:#eef6f5}
+ .pk-fotos img{width:100%;height:100%!important;object-fit:cover;object-position:50% 25%;display:block;transition:transform .5s}
+ .pk-fotos button:hover img{transform:scale(1.08)}
+ .pk-cuerpo{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+ body.pc #paquetes article.pk .pk-cuerpo .row{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+ body.pc #paquetes article.pk .pk-cuerpo h3{font-size:26px;margin:0}
+ body.pc #paquetes article.pk .pk-cuerpo .price{font-size:40px;line-height:1.15}
+ body.pc #paquetes article.pk .pk-cuerpo .gancho{font-size:15.5px;min-height:70px}
+ body.pc #paquetes article.pk .minis{display:flex!important;flex-direction:column;gap:6px;overflow:visible;margin:0;padding:0}
+ body.pc #paquetes article.pk .mini{display:grid;grid-template-columns:26px 1fr;column-gap:8px;width:auto!important;flex:none!important;text-align:left;margin:0;cursor:pointer;border-radius:10px;padding:3px 4px}
+ body.pc #paquetes article.pk .mini::before{content:"✓";grid-row:1/span 2;align-self:start;width:22px;height:22px;border-radius:50%;background:#25D366;color:#fff;font:900 13px/22px Nunito,sans-serif;text-align:center;margin-top:1px}
+ body.pc #paquetes article.pk .mini .foto{display:none!important}
+ body.pc #paquetes article.pk .mini b{font-size:15.5px;margin:0}
+ body.pc #paquetes article.pk .mini span{font-size:13.5px}
+ body.pc #paquetes article.pk .mini:hover{background:#eef6f5}
+ body.pc #paquetes article.pk .pk-cuerpo .pie{margin-top:auto;padding-top:14px}
+ body.pc #paquetes article.pk .pie .save{display:block;margin-bottom:6px}
+ .pk-pedir{display:block;margin-top:14px;text-align:center;background:#25D366;color:#fff!important;border-radius:999px;padding:13px;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 4px 0 #1da851}
+ .pk-pedir:hover{filter:brightness(1.05)}
+ /* el recomendado, a lo ancho: fotos a la izquierda, información a la derecha */
+ body.pc #paquetes article.pk.rec{display:grid!important;grid-template-columns:1.1fr 1fr;column-gap:0;padding:0!important}
+ body.pc #paquetes article.pk.rec>*{grid-column:auto}
+ body.pc #paquetes article.pk.rec>.banner{grid-column:1/-1;margin:0;border-radius:0}
+ body.pc #paquetes article.pk.rec>.pk-fotos{height:100%;min-height:430px}
+ body.pc #paquetes article.pk.rec .pk-cuerpo{padding:24px 30px}
+ body.pc #paquetes article.pk.rec .pk-cuerpo h3{font-size:34px}
+ body.pc #paquetes article.pk.rec .pk-cuerpo .gancho{min-height:0}
+}
+
+@media (min-width:1000px){
+ /* ---------- PAQUETES: fotos enteras (cuadradas) que se mueven ---------- */
+ .pk-cinta{overflow:hidden;background:#eef6f5;padding:0}
+ .pk-tira{display:flex;width:max-content;animation:pkcorre var(--t,40s) linear infinite}
+ .pk-tira.inv{animation-direction:reverse}
+ .pk-cintas:hover .pk-tira{animation-play-state:paused}
+ @keyframes pkcorre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+ .pk-foto{position:relative;flex:none;width:var(--lado-foto,236px);height:var(--lado-foto,236px);margin-right:6px;border:0;padding:0;cursor:pointer;background:#e5f1ef}
+ .pk-foto img{width:100%;height:100%!important;object-fit:cover;display:block}
+ .pk-foto span{position:absolute;left:8px;bottom:8px;background:rgba(9,60,57,.82);color:#fff;border-radius:999px;padding:4px 10px;font:800 12px Nunito,sans-serif;white-space:nowrap}
+ body.pc #paquetes article.pk.rec>.pk-cintas{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;background:#eef6f5;--lado-foto:232px}
+ @media (prefers-reduced-motion:reduce){.pk-tira{animation:none}.pk-cinta{overflow-x:auto}}
+
+ /* ---------- FRANJAS de color a lo ancho con borde ondulado ---------- */
+ body.pc .hx-franja{position:relative;margin:0!important;max-width:none!important;width:auto!important;background:var(--f);padding:74px 0 66px!important}
+ body.pc .hx-franja::before{content:"";position:absolute;left:0;right:0;top:-33px;height:34px;background:var(--f);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V18C40 0 80 0 120 16s80 18 120 2v16z'/%3E%3C/svg%3E") repeat-x 0 0/240px 34px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V18C40 0 80 0 120 16s80 18 120 2v16z'/%3E%3C/svg%3E") repeat-x 0 0/240px 34px;pointer-events:none}
+ body.pc #paquetes.hx-franja>section,body.pc #arma.hx-franja>section,body.pc #preguntas.hx-franja>section{max-width:var(--ancho);margin:0 auto;padding-left:0;padding-right:0}
+ body.pc #paquetes.hx-franja>section>h2{color:#fff}
+ body.pc #paquetes.hx-franja>section>p{color:#d7efec;font-size:18px}
+
+ body.pc .hx-franja{overflow-x:clip}
+ body.pc header.top nav a.hx-conic,body.pc #paquetes a.pk-pedir.hx-conic{display:flex;align-items:center;justify-content:center;gap:9px}
+ body.pc .hx-cierre .hx-botones a.hx-conic{display:inline-flex;align-items:center;gap:9px}
+ body .hx-conic svg.hx-ic{position:static!important;top:auto!important;left:auto!important;display:block;margin:0!important}
+ .hx-conic .hx-ic{width:21px!important;height:21px!important;flex:none;fill:currentColor}
+ /* margen a los lados en laptops chicas (antes el contenido tocaba el borde) */
+ body.pc .hx-franja>.w{box-sizing:border-box;padding-left:28px;padding-right:28px}
+ body.pc #paquetes.hx-franja,body.pc #arma.hx-franja,body.pc #preguntas.hx-franja{box-sizing:border-box;padding-left:28px!important;padding-right:28px!important}
+ .ex,.hx-cierre,.hx-pie{box-sizing:border-box}
+
+ /* ---------- PORTADA: fotos en abanico, botones y un mensaje real ---------- */
+ body.pc{--foto:min(420px,34vw);--texto:min(600px,calc(100vw - var(--foto) - var(--lado) - 150px))}
+ body.pc .him{height:min(680px,calc(100vh - 70px));min-height:610px;overflow:hidden}
+ body.pc .him .him-bg{right:calc(var(--lado) + 36px);top:44px;bottom:44px;width:var(--foto);z-index:2;border:6px solid #fff}
+ .hx-carta{position:absolute;top:62px;bottom:62px;right:calc(var(--lado) + 36px);width:var(--foto);border-radius:28px;border:6px solid #fff;overflow:hidden;box-shadow:0 14px 30px rgba(20,70,66,.22);background:#cfe6e3;z-index:1;transition:transform .5s}
+ .hx-carta img{width:100%;height:100%!important;object-fit:cover;display:block;filter:saturate(.9)}
+ .hx-carta.a{transform:translateX(-46px) rotate(-7deg)}
+ .hx-carta.b{transform:translateX(46px) rotate(7deg)}
+ .him:hover .hx-carta.a{transform:translateX(-58px) rotate(-9deg)}
+ .him:hover .hx-carta.b{transform:translateX(58px) rotate(9deg)}
+ body.pc .him .him-top{right:calc(var(--lado) + 56px);top:64px}
+ body.pc .him .him-txt{top:50px}
+ .hx-botones{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap}
+ .hx-btn{display:inline-block;border-radius:999px;padding:15px 28px;font:800 17px Nunito,sans-serif;text-decoration:none;transition:transform .15s,box-shadow .15s}
+ .hx-btn:hover{transform:translateY(-3px)}
+ .hx-btn.p{background:#E06A62;color:#fff!important;box-shadow:0 8px 20px rgba(224,106,98,.38)}
+ .hx-btn.s{background:#fff;color:#11615D!important;border:2px solid #11615D;padding:13px 26px}
+ .hx-btn.w{background:#25D366;color:#fff!important;box-shadow:0 8px 20px rgba(37,211,102,.35)}
+ .hx-msg{position:absolute;z-index:4;right:calc(var(--lado) + 4px);bottom:30px;width:262px;background:#fff;border-radius:20px 20px 4px 20px;padding:13px 16px;box-shadow:0 14px 34px rgba(20,50,50,.28);animation:hxflota 5s ease-in-out infinite}
+ .hx-msg p{margin:0;font:700 14.5px/1.4 Nunito,sans-serif;color:#3d302e}
+ .hx-msg small{display:block;margin-top:6px;font:800 12px Nunito,sans-serif;color:#1da851}
+ @keyframes hxflota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+ @media (prefers-reduced-motion:reduce){.hx-msg{animation:none}.hx-carta{transition:none}}
+
+ /* ---------- MISS KATTY tipo revista ---------- */
+ body.pc .pres-w{grid-template-columns:1.1fr 1fr;gap:70px;padding-top:6px;padding-bottom:6px}
+ body.pc .pres-foto{position:relative!important}
+ body.pc .pres-foto::before{content:"";position:absolute;left:-22px;top:-22px;width:62%;height:70%;border-radius:34px;background:#FFD86B}
+ body.pc .pres-foto::after{content:"";position:absolute;right:-20px;bottom:-20px;width:54%;height:58%;border-radius:34px;background:#8ed7cf}
+ body.pc .pres-foto img{position:relative;z-index:1;box-shadow:0 18px 40px rgba(60,40,30,.22)}
+ body.pc .presenta-card{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;text-align:left}
+ body.pc .presenta-card .presenta{text-align:left;font-size:21px;line-height:1.65}
+ .hx-ojo{display:block;font:800 14px Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E06A62}
+ .hx-titulo{margin:6px 0 16px;font:800 54px/1.05 'Baloo 2',sans-serif;color:#11615D}
+ .hx-sellos{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+ .hx-sellos span{background:#fff;border:2px solid #f1c9c0;border-radius:999px;padding:9px 16px;font:800 14.5px Nunito,sans-serif;color:#11615D}
+
+ /* ---------- TESTIMONIOS: uno grande al centro ---------- */
+ body.pc #testimonios>.w>.fila{display:none!important}
+ .hx-testi{position:relative;height:430px;margin-top:22px}
+ .hx-cap{position:absolute;top:0;left:50%;width:520px;height:430px;margin-left:-260px;border:0;border-radius:26px;background:#fff;padding:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(20,60,60,.18);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s;cursor:pointer}
+ .hx-cap img{max-width:100%;max-height:100%;width:auto!important;height:auto!important;border-radius:12px}
+ .hx-ctl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:22px}
+ .hx-ctl>button{width:46px;height:46px;border-radius:50%;border:0;background:#11615D;color:#fff;font:800 24px/1 Nunito,sans-serif;cursor:pointer}
+ .hx-puntos{display:flex;gap:7px}
+ .hx-puntos i{width:9px;height:9px;border-radius:99px;background:#c5dedb;transition:width .3s,background .3s;cursor:pointer}
+ .hx-puntos i.on{width:26px;background:#11615D}
+
+ /* ---------- ASÍ ES RESERVAR: título fijo y pasos que se apilan ---------- */
+ body.pc #como>.w{display:grid;grid-template-columns:400px 1fr;gap:60px;align-items:start}
+ .hx-lado{position:sticky;top:120px;text-align:left}
+ body.pc .hx-lado h2,body.pc .hx-lado p.sub{text-align:left;margin-left:0;opacity:1!important;transform:none!important}
+ .hx-lado .hx-btn{margin-top:20px}
+ body.pc #como .pasos-row{display:flex!important;flex-direction:column;gap:22px;overflow:visible!important;margin:0!important;padding:0 0 10px!important;-webkit-mask-image:none!important;mask-image:none!important}
+ /* pasos en columna, que aparecen uno tras otro (apilados se tapaban y no se leían) */
+ body.pc #como .pstep{width:auto!important;flex:none!important;display:grid!important;grid-template-columns:130px 1fr;column-gap:22px;align-content:center;min-height:136px;text-align:left;padding:22px 34px!important;border-radius:28px;box-shadow:0 8px 22px rgba(20,60,60,.1);transition:opacity .6s,transform .6s}
+ body.pc #como .pstep.hx-oculto{opacity:0!important;transform:translateX(60px)!important}
+ body.pc #como .pstep.hx-visto{opacity:1!important;transform:none!important}
+ body.pc #como .pstep:nth-child(1){background:#fff!important}
+ body.pc #como .pstep:nth-child(2){background:#FFF3EF!important}
+ body.pc #como .pstep:nth-child(3){background:#FFF8E1!important}
+ body.pc #como .pstep:nth-child(4){background:#11615D!important}
+ body.pc #como .pstep:nth-child(4) h3,body.pc #como .pstep:nth-child(4) p{color:#fff!important}
+ body.pc #como .pstep:nth-child(4) .nn{color:#FFD86B!important}
+ body.pc #como .pstep .nn{grid-row:1/span 2;align-self:center;font:800 72px/1 'Baloo 2',sans-serif;background:none!important;width:auto!important;height:auto!important;color:#E06A62;text-align:left}
+ body.pc #como .pstep h3{font-size:25px;margin:0 0 6px;text-align:left}
+ body.pc #como .pstep p{font-size:17px;margin:0;text-align:left}
+
+ /* ---------- galería y frases más grandes ---------- */
+ body.pc .hx-galeria .fila .it img{height:270px!important;width:270px!important;object-fit:cover;border-radius:20px}
+ body.pc .hx-frases blockquote.q{min-width:360px;padding:20px 24px}
+ body.pc .hx-frases blockquote.q p{font-size:18px;line-height:1.5}
+
+ /* ---------- PREGUNTAS: título a un lado ---------- */
+ body.pc #preguntas>section{grid-template-columns:360px 1fr!important;column-gap:56px!important;row-gap:12px!important;align-items:start}
+ body.pc #preguntas>section{grid-template-rows:repeat(5,max-content) 1fr}
+ body.pc #preguntas>section>.hx-lado{grid-column:1;grid-row:1/span 6}
+ body.pc #preguntas>section>details{background:#FFF6F1!important;border:2px solid #f6ddd6!important;border-radius:18px!important;padding:8px 22px!important}
+ body.pc #preguntas>section>.hx-lado h2{font-size:42px;margin:0 0 10px;text-align:left}
+ body.pc #preguntas>section>details{grid-column:2}
+ body.pc #preguntas details summary{font-size:18px;padding:6px 0;cursor:pointer}
+ body.pc #preguntas details p,body.pc #preguntas details li{font-size:16px;line-height:1.6}
+ .hx-lado .hx-nota{font:700 17px/1.5 Nunito,sans-serif;color:#6d5f5d;margin:0}
+
+ /* ---------- CIERRE con foto y pie con contactos ---------- */
+ body.pc .cierre{text-align:left;padding-bottom:0}
+ .hx-cierre{max-width:var(--ancho);margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;padding:44px 0 56px}
+ .hx-cierre>img{width:100%;height:400px!important;object-fit:cover;object-position:50% 40%;border-radius:30px;border:7px solid #fff;transform:rotate(-2deg);box-shadow:0 20px 44px rgba(0,0,0,.28)}
+ body.pc .cierre .hx-cierre h2{text-align:left;font-size:54px;line-height:1.08;margin:0 0 14px;padding:0}
+ body.pc .cierre .hx-cierre p{text-align:left;margin:0;max-width:520px;font-size:19px}
+ .hx-pie{border-top:1px solid rgba(255,255,255,.28);max-width:var(--ancho);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding:30px 0 40px;color:#e6f6f4;font:600 15px/1.8 Nunito,sans-serif}
+ .hx-pie b{display:block;font:800 19px 'Baloo 2',sans-serif;color:#FFD86B}
+ .hx-pie a{color:#fff;font-weight:800}
+ body.pc .cierre footer{display:none}
+ body.pc .cierre .hx-botones a{margin:0!important}
+ body.pc .cierre .hx-botones{justify-content:flex-start}
+
+ /* ---------- PERSONAJES: entran corriendo al cambiar de categoría ---------- */
+ .ex-cuerpo{position:relative}
+ .hx-pj{pointer-events:none;display:block;height:auto!important}
+ .hx-pj.margen{position:absolute;left:calc(100% + 6px);top:190px;width:min(150px,calc((100vw - var(--ancho))/2 - 14px))!important}
+ .hx-pj.lista{width:150px!important;margin:18px auto 0;flex:none}
+ .hx-pj.entra{animation:hxentra 1.5s cubic-bezier(.2,.9,.25,1.15)}
+ @keyframes hxentra{0%{transform:translateX(220px) rotate(10deg);opacity:0}25%{opacity:1}100%{transform:none;opacity:1}}
+ @media (prefers-reduced-motion:reduce){.hx-pj.entra{animation:none}}
+ @media (max-width:1240px){.hx-cierre,.hx-pie{padding-left:28px!important;padding-right:28px!important}}
+}
+</style>
+<script>
+(function(){
+ if(!window.matchMedia('(min-width:1000px)').matches)return;   /* en celular no se ejecuta nada */
+
+function srcDe(i){return i.getAttribute('data-espera')||i.getAttribute('src')}
+function unicas(lista){var v={},out=[];[].forEach.call(lista,function(i){var s=srcDe(i);if(s&&s.indexOf('data:')!==0&&!v[s]){v[s]=1;out.push({s:s,a:i.alt})}});return out}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function galeria(fotos){
+ var g=el('div','pc-gal'),m=el('img','pc-main'),t=el('div','pc-minis');m.src=fotos[0].s;m.alt=fotos[0].a;g.appendChild(m);
+ fotos.slice(0,5).forEach(function(f,k){var i=el('img',k?'':'on');i.src=f.s;i.alt=f.a;i.loading='lazy';
+  function ver(){m.src=f.s;[].forEach.call(t.children,function(x){x.classList.toggle('on',x===i)})}
+  i.addEventListener('mouseenter',ver);i.addEventListener('click',function(e){e.stopPropagation();ver()});t.appendChild(i)});
+ if(fotos.length>1)g.appendChild(t);return g}
+function circulos(card){
+ var caja=el('div','pc-inc'),v={};
+ card.querySelectorAll('.inc .inc-i').forEach(function(it){var n=it.querySelector('b').textContent;if(v[n])return;v[n]=1;var c=it.cloneNode(true),im=c.querySelector('img');
+  if(im){im.setAttribute('src',srcDe(it.querySelector('img')));im.removeAttribute('data-espera');im.loading='lazy'}caja.appendChild(c)});
+ return caja}
+function comun(){
+ document.body.classList.add('pc');
+ function bajo(){document.body.classList.toggle('pc-bajo',scrollY>Math.min(420,innerHeight*.6))}addEventListener('scroll',bajo,{passive:true});bajo();
+ document.querySelectorAll('.gfila.cor').forEach(function(g){g.classList.remove('cor');g.classList.add('listo')});
+ var nav=document.querySelector('header.top nav'),logo=document.querySelector('.him-logo img'),wa=document.querySelector('.wa a');
+ if(nav&&logo){var a=el('a','pc-logo');a.href='#inicio';var i=el('img');i.src=logo.getAttribute('src');i.alt='Miss Katty';a.appendChild(i);nav.insertBefore(a,nav.firstChild)}
+ if(nav&&wa){var w=el('a','pc-wa','Escríbenos por WhatsApp');w.href=wa.href;w.target='_blank';w.rel='noopener';nav.appendChild(w)}
+}
+
+function modelo(){explorador();paquetes();etapas();esquina()}
+function esquina(){
+ function mirar(){var tapa=[document.querySelector('.ex'),document.querySelector('#paquetes'),document.querySelector('.cierre')].some(function(n){if(!n)return false;var r=n.getBoundingClientRect();return r.top<innerHeight-120&&r.bottom>200});document.body.classList.toggle('pc-sinwa',tapa)}
+ addEventListener('scroll',mirar,{passive:true});addEventListener('resize',mirar);mirar();
+}
+function waLink(texto){return document.querySelector('.wa a').href.split('?')[0]+'?text='+encodeURIComponent(texto)}
+function boton(clase,etiqueta,texto){var a=el('a',clase,etiqueta);a.href=waLink(texto);a.target='_blank';a.rel='noopener';return a}
+
+function explorador(){
+ var CORTOS={'g-nov':'Novedad Squishy','g-exp':'Experiencias para compartir','g-mas':'Recuerdos para siempre','g-cre':'Crear y llevar a casa'};
+ var filas=[].slice.call(document.querySelectorAll('.gfila'));if(!filas.length)return;
+ var grupos=filas.map(function(g){
+  var t=g.querySelector('h3.grupo'),s=g.querySelector('p.sub');
+  return {id:g.id,nombre:CORTOS[g.id]||(t?t.textContent:''),sub:s?s.textContent:'',items:[].map.call(g.querySelectorAll('.acard:not(.fantasma) > .card'),function(c){
+    return {id:c.id,nombre:c.querySelector('h3').textContent,precio:(c.querySelector('.pie .price')||{}).textContent||'',fotos:unicas(c.querySelectorAll('.mfotos img')),card:c.cloneNode(true)}})}});
+ var ex=el('div','ex'),tabs=el('div','ex-tabs'),sub=el('p','ex-sub'),cuerpo=el('div','ex-cuerpo'),lista=el('div','ex-lista'),panel=el('div','ex-panel'),izq=el('div','ex-izq'),der=el('div','ex-der');
+ tabs.setAttribute('role','tablist');panel.appendChild(izq);panel.appendChild(der);cuerpo.appendChild(lista);cuerpo.appendChild(panel);ex.appendChild(tabs);ex.appendChild(sub);ex.appendChild(cuerpo);
+ filas[0].parentNode.insertBefore(ex,filas[0]);
+
+ /* sube hasta la lista y la ficha (las tarjetas de categoría quedan justo arriba) */
+ function arriba(){var y=sub.getBoundingClientRect().top;if(y<0)scrollTo(0,scrollY+y-90)}
+ function mostrar(){var y=sub.getBoundingClientRect().top;if(y>innerHeight*.45)scrollTo({top:scrollY+y-96,behavior:'smooth'})}
+ function ver(it,botonLista){
+  [].forEach.call(lista.children,function(x){x.classList.toggle('on',x===botonLista)});
+  izq.innerHTML='';der.innerHTML='';
+  if(it.fotos.length){var g=galeria(it.fotos);izq.appendChild(g);g.querySelector('.pc-main').addEventListener('click',function(){var lb=document.getElementById('lb');if(lb){lb.querySelector('img').src=this.src;lb.classList.add('on');document.body.style.overflow='hidden'}})}
+  var d=it.card.cloneNode(true),m=d.querySelector('.mfotos'),inc=d.querySelector('.inc'),pie=d.querySelector('.pie');
+  if(m)m.remove();if(inc)inc.replaceWith(circulos(it.card));
+  d.removeAttribute('id');d.removeAttribute('style');d.className='card';d.querySelectorAll('.esq,.estrella').forEach(function(n){n.remove()});
+  if(pie)izq.appendChild(pie);
+  izq.appendChild(boton('ex-pedir','Consultar por '+it.nombre,'Hola Miss Katty, me interesa '+it.nombre));
+  /* la invitación de Adopta lleva a Pet Studio */
+  var sube=d.querySelector('.v2sube');if(sube){var ir=el('button','ex-ir','Ver Pet Studio →');ir.type='button';ir.addEventListener('click',function(){irA('pet-studio')});sube.appendChild(ir)}
+  der.appendChild(d);
+  panel.classList.remove('entra');void panel.offsetWidth;panel.classList.add('entra');
+ }
+ function abrirGrupo(k,idActividad){
+  var gr=grupos[k];[].forEach.call(tabs.children,function(x,i){x.classList.toggle('on',i===k);x.setAttribute('aria-selected',i===k)});
+  sub.textContent=gr.sub;lista.innerHTML='';var elegido=null;
+  gr.items.forEach(function(it){var b=el('button','ex-item');b.type='button';var i=el('img');if(it.fotos[0]){i.src=it.fotos[0].s;i.alt=''}i.loading='lazy';
+   var t=el('div');t.appendChild(el('b','',it.nombre));t.appendChild(el('span','',it.precio));b.appendChild(i);b.appendChild(t);
+   b.addEventListener('click',function(){ver(it,b);arriba()});lista.appendChild(b);if(!elegido||it.id===idActividad)elegido=[it,b]});
+  lista.scrollTop=0;if(elegido){ver(elegido[0],elegido[1]);if(idActividad)lista.scrollTop=elegido[1].offsetTop-lista.offsetTop-60}
+ }
+ function irA(id){grupos.forEach(function(gr,k){if(gr.items.some(function(it){return it.id===id})){abrirGrupo(k,id);arriba()}})}
+ grupos.forEach(function(gr,k){var b=el('button');b.type='button';b.setAttribute('role','tab');
+  var at=document.querySelector('.atajos a[href="#'+gr.id+'"]'),foto=at&&at.querySelector('img'),titulo=at&&at.querySelector('b');
+  if(foto){var i=el('img');i.src=srcDe(foto);i.alt='';b.appendChild(i)}
+  b.appendChild(el('b','',titulo?titulo.textContent:gr.nombre));b.appendChild(el('small','',gr.items.length+' actividades'));
+  b.addEventListener('click',function(){abrirGrupo(k);mostrar()});tabs.appendChild(b)});
+ abrirGrupo(0);
+}
+
+function paquetes(){
+ document.querySelectorAll('#paquetes article.pk').forEach(function(a){
+  var nombre=a.querySelector('h3').textContent,minis=[].slice.call(a.querySelectorAll('.mini[data-id]'));
+  var fotos=el('div','pk-fotos');
+  minis.forEach(function(m){var o=m.querySelector('img');if(!o)return;var b=el('button');b.type='button';b.setAttribute('aria-label','Ver fotos de '+m.querySelector('b').textContent);
+   var i=el('img');i.src=srcDe(o);i.alt=o.alt;i.loading='lazy';b.appendChild(i);b.addEventListener('click',function(){m.click()});fotos.appendChild(b)});
+  var cuerpo=el('div','pk-cuerpo'),banner=a.querySelector('.banner');
+  [].slice.call(a.children).forEach(function(n){if(n!==banner)cuerpo.appendChild(n)});
+  cuerpo.appendChild(boton('pk-pedir','Quiero este paquete','Hola Miss Katty, quiero el paquete '+nombre));
+  a.appendChild(fotos);a.appendChild(cuerpo);
+ });
+}
+
+/* ---- paquetes: cinta de fotos enteras que se mueve ---- */
+function cintasPaquetes(){
+ document.querySelectorAll('#paquetes article.pk').forEach(function(a){
+  var viejo=a.querySelector('.pk-fotos');if(!viejo)return;
+  var grupos=[].map.call(a.querySelectorAll('.mini[data-id]'),function(m){
+   var t=document.getElementById('t-'+m.dataset.id),imgs=t?[].slice.call(t.content.querySelectorAll('img')):[],fotos=unicas(imgs);
+   if(!fotos.length)fotos=unicas(m.querySelectorAll('img'));
+   return {m:m,nombre:m.querySelector('b').textContent,fotos:fotos}});
+  var mezcla=[];for(var k=0;k<3;k++)grupos.forEach(function(g){if(g.fotos[k])mezcla.push({s:g.fotos[k].s,a:g.fotos[k].a,g:g})});
+  function cinta(lista,inv){
+   var c=el('div','pk-cinta'),t=el('div','pk-tira'+(inv?' inv':''));t.style.setProperty('--t',(lista.length*5)+'s');
+   lista.concat(lista).forEach(function(f,i){var b=el('button','pk-foto');b.type='button';if(i>=lista.length){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}
+    var im=el('img');im.src=f.s;im.alt=f.a||f.g.nombre;im.loading='lazy';b.appendChild(im);b.appendChild(el('span','',f.g.nombre));b.addEventListener('click',function(){f.g.m.click()});t.appendChild(b)});
+   c.appendChild(t);return c}
+  var caja=el('div','pk-cintas');
+  if(a.classList.contains('rec')){caja.appendChild(cinta(mezcla,false));caja.appendChild(cinta(mezcla.slice(4).concat(mezcla.slice(0,4)),true))}else caja.appendChild(cinta(mezcla,false));
+  var desfase=[].indexOf.call(document.querySelectorAll('#paquetes article.pk'),a)*7;caja.querySelectorAll('.pk-tira').forEach(function(t){t.style.animationDelay='-'+desfase+'s'});
+  viejo.replaceWith(caja);
+ });
+ var sec=document.getElementById('paquetes');
+ if(sec&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){sec.querySelectorAll('.pk-foto img').forEach(function(i){i.loading='eager'});o.disconnect()}},{rootMargin:'700px 0px'});o.observe(sec)}
+}
+
+/* ---- franjas de color ---- */
+function franjas(){
+ function pon(n,color,clase){if(!n)return;n.classList.add('hx-franja');n.style.setProperty('--f',color);if(clase)n.classList.add(clase)}
+ var katty=(document.querySelector('.pres-w')||{}).parentNode;
+ var secs=[].slice.call(document.querySelectorAll('section.sec'));
+ var gal=secs.filter(function(s){return s.querySelector('figure.it:not(.cap)')&&!s.id})[0],frases=secs.filter(function(s){return s.querySelector('blockquote.q')&&!s.id})[0];
+ pon(katty,'#FFF6F1');pon(document.getElementById('testimonios'),'#FFFFFF');pon(document.getElementById('actividades'),'#E3F3F0');
+ pon(document.getElementById('paquetes'),'#11615D');pon(document.getElementById('arma'),'#FFF3EF');pon(document.getElementById('como'),'#E3F3F0');
+ pon(gal,'#FFFFFF','hx-galeria');pon(frases,'#FFF3EF','hx-frases');pon(document.getElementById('preguntas'),'#FFFFFF');
+}
+
+/* ---- portada ---- */
+function portada(){
+ var him=document.querySelector('.him'),bg=document.querySelector('.him-bg'),txt=document.querySelector('.him-txt');if(!him||!bg||!txt)return;
+ var cartas=['a','b'].map(function(c){var d=el('div','hx-carta '+c),i=el('img');i.alt='';d.appendChild(i);him.insertBefore(d,bg);return i});
+ var slides=[].slice.call(bg.querySelectorAll('.him-s'));
+ function dir(s){var i=s.querySelector('img');return i.getAttribute('data-src')||i.getAttribute('data-espera')||i.getAttribute('src')}
+ function pintar(){var k=0;slides.forEach(function(s,n){if(s.classList.contains('on'))k=n});
+  [slides.length-1,1].forEach(function(salto,j){var s=slides[(k+salto)%slides.length],u=dir(s);if(cartas[j].getAttribute('src')!==u){cartas[j].setAttribute('src',u);cartas[j].style.objectPosition=s.querySelector('img').style.objectPosition||'50% 30%'}})}
+ function ya(){pintar();new MutationObserver(pintar).observe(bg,{subtree:true,attributes:true,attributeFilter:['class']})}
+ if(window.__libre)ya();else addEventListener('libera',ya,{once:true});
+ var bs=el('div','hx-botones'),v=el('a','hx-btn p','Ver actividades');v.href='#actividades';bs.appendChild(v);
+ var w=boton('hx-btn s','Cotizar mi cumpleaños','Hola Miss Katty, quiero cotizar un cumpleaños');bs.appendChild(w);txt.appendChild(bs);
+ /* un mensaje real, tomado de "Lo que dicen las mamás" (no se inventa) */
+ var q=[].map.call(document.querySelectorAll('blockquote.q p'),function(p){return p.textContent}).filter(function(t){return t.indexOf('impecable')>=0})[0];
+ if(q){var m=el('div','hx-msg');m.appendChild(el('p','',q));m.appendChild(el('small','','Mensaje de una mamá ✓✓'));him.appendChild(m)}
+}
+
+/* ---- Miss Katty ---- */
+function katty(){
+ var c=document.querySelector('.presenta-card');if(!c)return;
+ var p=c.firstChild;c.insertBefore(el('span','hx-ojo','Quiénes somos'),p);c.insertBefore(el('h2','hx-titulo','Miss Katty'),p);
+ var s=el('div','hx-sellos');['👩‍🏫 Maestras de educación inicial','💛 Miss Katty: más de 20 años de experiencia','🎨 Adaptado a tu temática'].forEach(function(t){s.appendChild(el('span','',t))});c.appendChild(s);
+}
+
+/* ---- testimonios ---- */
+function testimonios(){
+ var w=document.querySelector('#testimonios>.w');if(!w)return;
+ var fotos=unicas(w.querySelectorAll('.cap img'));if(!fotos.length)return;
+ var esc=el('div','hx-testi'),ctl=el('div','hx-ctl'),ant=el('button','','‹'),sig=el('button','','›'),pts=el('div','hx-puntos'),k=0,pausa=false,n=fotos.length;
+ ant.type=sig.type='button';ant.setAttribute('aria-label','Mensaje anterior');sig.setAttribute('aria-label','Mensaje siguiente');
+ var cards=fotos.map(function(f,i){var b=el('button','hx-cap');b.type='button';var im=el('img');im.src=f.s;im.alt=f.a;im.loading='lazy';b.appendChild(im);
+  b.addEventListener('click',function(){if(i!==k){ir(i);return}var lb=document.getElementById('lb');if(lb){lb.querySelector('img').src=im.src;lb.classList.add('on');document.body.style.overflow='hidden'}});
+  esc.appendChild(b);var d=el('i');d.addEventListener('click',function(){ir(i)});pts.appendChild(d);return b});
+ function ir(x){k=(x+n)%n;cards.forEach(function(c,i){var d=((i-k)%n+n)%n;if(d>n/2)d-=n;var a=Math.abs(d);
+   var an=c.offsetWidth||520;c.style.transform='translateX('+(d*an*(a===1?.75:1.23))+'px) scale('+(a===0?1:a===1?.72:.55)+')';c.style.opacity=a===0?1:a===1?.55:0;c.style.zIndex=10-a;c.style.pointerEvents=a>1?'none':'auto';c.tabIndex=a===0?0:-1});
+  [].forEach.call(pts.children,function(p,i){p.classList.toggle('on',i===k)});if(a_eager)cards.forEach(function(c){c.firstChild.loading='eager'})}
+ var a_eager=false;
+ ant.addEventListener('click',function(){ir(k-1)});sig.addEventListener('click',function(){ir(k+1)});
+ ctl.appendChild(ant);ctl.appendChild(pts);ctl.appendChild(sig);w.appendChild(esc);w.appendChild(ctl);ir(0);
+ [esc,ctl].forEach(function(z){z.addEventListener('mouseenter',function(){pausa=true});z.addEventListener('mouseleave',function(){pausa=false})});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){var r=esc.getBoundingClientRect();if(!pausa&&r.bottom>0&&r.top<innerHeight){a_eager=true;ir(k+1)}},4500);
+}
+
+/* ---- reservar y preguntas: título a un lado ---- */
+function lado(titulos,extra){var d=el('div','hx-lado');titulos.forEach(function(t){if(t)d.appendChild(t)});extra.forEach(function(t){d.appendChild(t)});return d}
+function reserva(){
+ var w=document.querySelector('#como>.w');if(!w)return;
+ var d=lado([w.querySelector('h2'),w.querySelector('p.sub')],[boton('hx-btn w','Separar mi fecha','Hola Miss Katty, quiero separar una fecha para un cumpleaños')]);
+ w.insertBefore(d,w.firstChild);
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var n=[].indexOf.call(e.target.parentNode.children,e.target);setTimeout(function(){e.target.classList.remove('hx-oculto');e.target.classList.add('hx-visto')},n*130);o.unobserve(e.target)}})},{threshold:.2});
+  w.querySelectorAll('.pstep').forEach(function(x){x.classList.add('hx-oculto');o.observe(x)})}
+}
+function preguntas(){
+ var s=document.querySelector('#preguntas>section');if(!s)return;
+ var d=lado([s.querySelector('h2')],[el('p','hx-nota','¿Tienes otra duda? Escríbenos y la vemos contigo.'),boton('hx-btn w','Hacer una pregunta','Hola Miss Katty, tengo una pregunta')]);
+ s.insertBefore(d,s.firstChild);
+}
+
+/* ---- cierre y pie ---- */
+function cierre(){
+ var c=document.querySelector('.cierre');if(!c)return;
+ var h=c.querySelector('h2'),p=c.querySelector('p');if(!h||!p)return;
+ var caja=el('div','hx-cierre'),im=el('img'),t=el('div'),bs=el('div','hx-botones');
+ im.src='img/picnic-party-1.jpg';im.alt='Niños en un Picnic Party de Miss Katty Land';im.loading='lazy';
+ p.textContent='Cuéntanos la edad de tu peque, la fecha y la temática, y te respondemos por WhatsApp.';
+ bs.appendChild(boton('hx-btn w','Escríbenos por WhatsApp','Hola Miss Katty, quiero cotizar un cumpleaños'));
+ var v=el('a','hx-btn s','Ver paquetes');v.href='#paquetes';bs.appendChild(v);
+ t.appendChild(h);t.appendChild(p);t.appendChild(bs);caja.appendChild(im);caja.appendChild(t);
+ var pie=el('div','hx-pie');
+ pie.innerHTML='<div><b>Miss Katty Land</b>Cumpleaños creativos en Ica, Perú.<br>Imágenes referenciales.</div>'+
+  '<div><b>Escríbenos</b><a target="_blank" rel="noopener" href="https://wa.me/51941474847">941 474 847</a></div>'+
+  '<div><b>Síguenos</b>Instagram: <a target="_blank" rel="noopener" href="https://www.instagram.com/misskaty_land/">@misskaty_land</a><br>Facebook: <a target="_blank" rel="noopener" href="https://www.facebook.com/people/MISS-KATTY/100063470021860/">MISS KATTY</a></div>';
+ c.appendChild(caja);c.appendChild(pie);
+}
+
+/* ---- personajes ---- */
+function personajes(){
+ var ex=document.querySelector('.ex'),cuerpo=document.querySelector('.ex-cuerpo'),lista=document.querySelector('.ex-lista');if(!ex)return;
+ var srcs=[].map.call(document.querySelectorAll('.gfila .corre img'),function(i){return i.getAttribute('data-src')||i.getAttribute('data-espera')||i.getAttribute('src')});if(!srcs.length)return;
+ var pj=el('img','hx-pj');pj.alt='';var actual=0,visto=false;
+ function poner(){
+  var tabs=[].slice.call(ex.querySelectorAll('.ex-tabs button')),k=0;tabs.forEach(function(t,i){if(t.classList.contains('on'))k=i});actual=k;
+  var margen=(innerWidth-1180)/2>=118,corta=lista.querySelectorAll('.ex-item').length<=5;
+  pj.remove();if(!visto||(!margen&&!corta))return;
+  pj.className='hx-pj '+(margen?'margen':'lista');(margen?cuerpo:lista).appendChild(pj);pj.removeAttribute('src');pj.src=srcs[k%srcs.length];void pj.offsetWidth;pj.classList.add('entra')}
+ ex.querySelector('.ex-tabs').addEventListener('click',function(){setTimeout(poner,0)});
+ new IntersectionObserver(function(es,o){if(es[0].isIntersecting){visto=true;poner();o.disconnect()}},{threshold:.15}).observe(cuerpo);
+ addEventListener('resize',function(){if(visto)poner()});
+}
+/* símbolo de WhatsApp en el botón del menú y en "Quiero este paquete" */
+function iconosWA(){
+ var ic=document.querySelector('.wa a svg');if(!ic)return;
+ document.querySelectorAll('.pc-wa,.pk-pedir,.hx-cierre .hx-btn.w').forEach(function(b){var s=ic.cloneNode(true);s.setAttribute('class','hx-ic');s.setAttribute('aria-hidden','true');b.classList.add('hx-conic');b.insertBefore(s,b.firstChild)});
+}
+function etapas(){cintasPaquetes();franjas();portada();katty();testimonios();reserva();preguntas();cierre();personajes();iconosWA()}
+
+ function ir(){comun();modelo();dispatchEvent(new Event('resize'))}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ir);else ir();
+})();
+</script>
+<style>
+@media (max-width:999.98px){
+ /* franjas con ola: calculadora en beige y preguntas en blanco */
+ body.mx .hx-franja{position:relative;margin:26px 0 0!important;max-width:none!important;width:auto!important;background:var(--f);padding-top:30px!important;padding-bottom:30px!important}
+ body.mx .hx-franja::before{content:"";position:absolute;left:0;right:0;top:-19px;height:20px;background:var(--f);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V18C40 0 80 0 120 16s80 18 120 2v16z'/%3E%3C/svg%3E") repeat-x 0 0/130px 20px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V18C40 0 80 0 120 16s80 18 120 2v16z'/%3E%3C/svg%3E") repeat-x 0 0/130px 20px;pointer-events:none}
+
+ body.mx #arma.hx-franja>section,body.mx #preguntas.hx-franja>section{max-width:688px;margin-left:auto;margin-right:auto}
+
+ /* botones */
+ .hx-lado{text-align:center}
+ .hx-btn{display:inline-block;border-radius:999px;padding:13px 26px;font:800 16px Nunito,sans-serif;text-decoration:none}
+ .hx-btn.w{background:#25D366;color:#fff!important;box-shadow:0 4px 0 #1da851}
+ .hx-btn.s{background:#fff;color:#11615D!important;border:2px solid #11615D}
+
+ /* así es reservar: pasos en columna, cada uno de un color */
+ body.mx #como .pasos-row{display:flex!important;flex-direction:column;align-items:stretch!important;gap:12px;overflow:visible!important;margin:18px 0 0!important;padding:0 0 4px!important;-webkit-mask-image:none!important;mask-image:none!important}
+ body.mx #como .pstep{box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0!important;align-self:stretch;flex:none!important;display:grid!important;grid-template-columns:62px minmax(0,1fr);column-gap:10px;align-content:center;text-align:left;margin:0!important;padding:16px!important;border-radius:20px;box-shadow:0 6px 16px rgba(20,60,60,.1);transition:opacity .6s,transform .6s}
+ body.mx #como .pstep.hx-oculto{opacity:0!important;transform:translateX(40px)!important}
+ body.mx #como .pstep.hx-visto{opacity:1!important;transform:none!important}
+ body.mx #como .pstep:nth-child(1){background:#fff!important}
+ body.mx #como .pstep:nth-child(2){background:#FFF3EF!important}
+ body.mx #como .pstep:nth-child(3){background:#FFF8E1!important}
+ body.mx #como .pstep:nth-child(4){background:#11615D!important}
+ body.mx #como .pstep:nth-child(4) h3,body.mx #como .pstep:nth-child(4) p{color:#fff!important}
+ body.mx #como .pstep:nth-child(4) .nn{color:#FFD86B!important}
+ body.mx #como .pstep .nn{grid-row:1/span 2;align-self:center;font:800 40px/1 'Baloo 2',sans-serif;background:none!important;width:auto!important;height:auto!important;margin:0!important;color:#E06A62;text-align:left}
+ body.mx #como .pstep h3{font-size:18px;margin:0 0 3px;text-align:left}
+ body.mx #como .pstep p{font-size:14.5px;margin:0;text-align:left}
+
+ /* preguntas en cuadros, con botón arriba */
+ body.mx #preguntas .hx-nota{font:700 15px/1.5 Nunito,sans-serif;color:#6d5f5d;margin:0 0 14px}
+ body.mx #preguntas>section>.hx-lado{margin-bottom:18px}
+ body.mx #preguntas.hx-franja{padding-left:16px!important;padding-right:16px!important}
+ body.mx #preguntas details{background:#FFF6F1!important;border:2px solid #f6ddd6!important;border-radius:16px!important;padding:6px 14px!important;margin:0 0 10px!important;box-shadow:none}
+
+ /* cierre: foto, texto, botones y pie con contactos */
+ body.mx .cierre{padding-bottom:118px}
+ .hx-cierre{padding:14px 24px 28px;text-align:center}
+ body.mx .hx-cierre .hx-botones a.hx-conic{display:flex;align-items:center;justify-content:center;gap:10px}
+ body .hx-conic svg.hx-ic{position:static!important;top:auto!important;left:auto!important;display:block;margin:0!important}
+ .hx-conic .hx-ic{width:23px!important;height:23px!important;flex:none;fill:currentColor}
+ .hx-cierre>img{display:block;width:100%;height:230px!important;object-fit:cover;border-radius:22px;border:5px solid #fff;box-sizing:border-box;transform:rotate(-2deg);box-shadow:0 12px 26px rgba(0,0,0,.28);margin:0 0 22px}
+ body.mx .cierre .hx-cierre p{margin-left:auto;margin-right:auto}
+ .hx-botones{display:flex;flex-direction:column;gap:13px;margin-top:20px}
+ body.mx .cierre .hx-botones a{margin:0!important}
+ .hx-pie{display:flex;flex-direction:column;gap:16px;text-align:center;border-top:1px solid rgba(255,255,255,.28);margin:0 24px;padding-top:22px;color:#e6f6f4;font:600 14.5px/1.8 Nunito,sans-serif}
+ .hx-pie b{display:block;font:800 18px 'Baloo 2',sans-serif;color:#FFD86B}
+ .hx-pie a{color:#fff;font-weight:800}
+ body.mx .cierre footer{display:none}
+}
+</style>
+<script>
+(function(){
+ if(window.matchMedia('(min-width:1000px)').matches)return;   /* en computadora manda la versión web */
+
+function srcDe(i){return i.getAttribute('data-espera')||i.getAttribute('src')}
+function unicas(lista){var v={},out=[];[].forEach.call(lista,function(i){var s=srcDe(i);if(s&&s.indexOf('data:')!==0&&!v[s]){v[s]=1;out.push({s:s,a:i.alt})}});return out}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function galeria(fotos){
+ var g=el('div','pc-gal'),m=el('img','pc-main'),t=el('div','pc-minis');m.src=fotos[0].s;m.alt=fotos[0].a;g.appendChild(m);
+ fotos.slice(0,5).forEach(function(f,k){var i=el('img',k?'':'on');i.src=f.s;i.alt=f.a;i.loading='lazy';
+  function ver(){m.src=f.s;[].forEach.call(t.children,function(x){x.classList.toggle('on',x===i)})}
+  i.addEventListener('mouseenter',ver);i.addEventListener('click',function(e){e.stopPropagation();ver()});t.appendChild(i)});
+ if(fotos.length>1)g.appendChild(t);return g}
+function circulos(card){
+ var caja=el('div','pc-inc'),v={};
+ card.querySelectorAll('.inc .inc-i').forEach(function(it){var n=it.querySelector('b').textContent;if(v[n])return;v[n]=1;var c=it.cloneNode(true),im=c.querySelector('img');
+  if(im){im.setAttribute('src',srcDe(it.querySelector('img')));im.removeAttribute('data-espera');im.loading='lazy'}caja.appendChild(c)});
+ return caja}
+function comun(){
+ document.body.classList.add('pc');
+ function bajo(){document.body.classList.toggle('pc-bajo',scrollY>Math.min(420,innerHeight*.6))}addEventListener('scroll',bajo,{passive:true});bajo();
+ document.querySelectorAll('.gfila.cor').forEach(function(g){g.classList.remove('cor');g.classList.add('listo')});
+ var nav=document.querySelector('header.top nav'),logo=document.querySelector('.him-logo img'),wa=document.querySelector('.wa a');
+ if(nav&&logo){var a=el('a','pc-logo');a.href='#inicio';var i=el('img');i.src=logo.getAttribute('src');i.alt='Miss Katty';a.appendChild(i);nav.insertBefore(a,nav.firstChild)}
+ if(nav&&wa){var w=el('a','pc-wa','Escríbenos por WhatsApp');w.href=wa.href;w.target='_blank';w.rel='noopener';nav.appendChild(w)}
+}
+
+function modelo(){explorador();paquetes();etapas();esquina()}
+function esquina(){
+ function mirar(){var tapa=[document.querySelector('.ex'),document.querySelector('#paquetes'),document.querySelector('.cierre')].some(function(n){if(!n)return false;var r=n.getBoundingClientRect();return r.top<innerHeight-120&&r.bottom>200});document.body.classList.toggle('pc-sinwa',tapa)}
+ addEventListener('scroll',mirar,{passive:true});addEventListener('resize',mirar);mirar();
+}
+function waLink(texto){return document.querySelector('.wa a').href.split('?')[0]+'?text='+encodeURIComponent(texto)}
+function boton(clase,etiqueta,texto){var a=el('a',clase,etiqueta);a.href=waLink(texto);a.target='_blank';a.rel='noopener';return a}
+
+function explorador(){
+ var CORTOS={'g-nov':'Novedad Squishy','g-exp':'Experiencias para compartir','g-mas':'Recuerdos para siempre','g-cre':'Crear y llevar a casa'};
+ var filas=[].slice.call(document.querySelectorAll('.gfila'));if(!filas.length)return;
+ var grupos=filas.map(function(g){
+  var t=g.querySelector('h3.grupo'),s=g.querySelector('p.sub');
+  return {id:g.id,nombre:CORTOS[g.id]||(t?t.textContent:''),sub:s?s.textContent:'',items:[].map.call(g.querySelectorAll('.acard:not(.fantasma) > .card'),function(c){
+    return {id:c.id,nombre:c.querySelector('h3').textContent,precio:(c.querySelector('.pie .price')||{}).textContent||'',fotos:unicas(c.querySelectorAll('.mfotos img')),card:c.cloneNode(true)}})}});
+ var ex=el('div','ex'),tabs=el('div','ex-tabs'),sub=el('p','ex-sub'),cuerpo=el('div','ex-cuerpo'),lista=el('div','ex-lista'),panel=el('div','ex-panel'),izq=el('div','ex-izq'),der=el('div','ex-der');
+ tabs.setAttribute('role','tablist');panel.appendChild(izq);panel.appendChild(der);cuerpo.appendChild(lista);cuerpo.appendChild(panel);ex.appendChild(tabs);ex.appendChild(sub);ex.appendChild(cuerpo);
+ filas[0].parentNode.insertBefore(ex,filas[0]);
+
+ /* sube hasta la lista y la ficha (las tarjetas de categoría quedan justo arriba) */
+ function arriba(){var y=sub.getBoundingClientRect().top;if(y<0)scrollTo(0,scrollY+y-90)}
+ function mostrar(){var y=sub.getBoundingClientRect().top;if(y>innerHeight*.45)scrollTo({top:scrollY+y-96,behavior:'smooth'})}
+ function ver(it,botonLista){
+  [].forEach.call(lista.children,function(x){x.classList.toggle('on',x===botonLista)});
+  izq.innerHTML='';der.innerHTML='';
+  if(it.fotos.length){var g=galeria(it.fotos);izq.appendChild(g);g.querySelector('.pc-main').addEventListener('click',function(){var lb=document.getElementById('lb');if(lb){lb.querySelector('img').src=this.src;lb.classList.add('on');document.body.style.overflow='hidden'}})}
+  var d=it.card.cloneNode(true),m=d.querySelector('.mfotos'),inc=d.querySelector('.inc'),pie=d.querySelector('.pie');
+  if(m)m.remove();if(inc)inc.replaceWith(circulos(it.card));
+  d.removeAttribute('id');d.removeAttribute('style');d.className='card';d.querySelectorAll('.esq,.estrella').forEach(function(n){n.remove()});
+  if(pie)izq.appendChild(pie);
+  izq.appendChild(boton('ex-pedir','Consultar por '+it.nombre,'Hola Miss Katty, me interesa '+it.nombre));
+  /* la invitación de Adopta lleva a Pet Studio */
+  var sube=d.querySelector('.v2sube');if(sube){var ir=el('button','ex-ir','Ver Pet Studio →');ir.type='button';ir.addEventListener('click',function(){irA('pet-studio')});sube.appendChild(ir)}
+  der.appendChild(d);
+  panel.classList.remove('entra');void panel.offsetWidth;panel.classList.add('entra');
+ }
+ function abrirGrupo(k,idActividad){
+  var gr=grupos[k];[].forEach.call(tabs.children,function(x,i){x.classList.toggle('on',i===k);x.setAttribute('aria-selected',i===k)});
+  sub.textContent=gr.sub;lista.innerHTML='';var elegido=null;
+  gr.items.forEach(function(it){var b=el('button','ex-item');b.type='button';var i=el('img');if(it.fotos[0]){i.src=it.fotos[0].s;i.alt=''}i.loading='lazy';
+   var t=el('div');t.appendChild(el('b','',it.nombre));t.appendChild(el('span','',it.precio));b.appendChild(i);b.appendChild(t);
+   b.addEventListener('click',function(){ver(it,b);arriba()});lista.appendChild(b);if(!elegido||it.id===idActividad)elegido=[it,b]});
+  lista.scrollTop=0;if(elegido){ver(elegido[0],elegido[1]);if(idActividad)lista.scrollTop=elegido[1].offsetTop-lista.offsetTop-60}
+ }
+ function irA(id){grupos.forEach(function(gr,k){if(gr.items.some(function(it){return it.id===id})){abrirGrupo(k,id);arriba()}})}
+ grupos.forEach(function(gr,k){var b=el('button');b.type='button';b.setAttribute('role','tab');
+  var at=document.querySelector('.atajos a[href="#'+gr.id+'"]'),foto=at&&at.querySelector('img'),titulo=at&&at.querySelector('b');
+  if(foto){var i=el('img');i.src=srcDe(foto);i.alt='';b.appendChild(i)}
+  b.appendChild(el('b','',titulo?titulo.textContent:gr.nombre));b.appendChild(el('small','',gr.items.length+' actividades'));
+  b.addEventListener('click',function(){abrirGrupo(k);mostrar()});tabs.appendChild(b)});
+ abrirGrupo(0);
+}
+
+function paquetes(){
+ document.querySelectorAll('#paquetes article.pk').forEach(function(a){
+  var nombre=a.querySelector('h3').textContent,minis=[].slice.call(a.querySelectorAll('.mini[data-id]'));
+  var fotos=el('div','pk-fotos');
+  minis.forEach(function(m){var o=m.querySelector('img');if(!o)return;var b=el('button');b.type='button';b.setAttribute('aria-label','Ver fotos de '+m.querySelector('b').textContent);
+   var i=el('img');i.src=srcDe(o);i.alt=o.alt;i.loading='lazy';b.appendChild(i);b.addEventListener('click',function(){m.click()});fotos.appendChild(b)});
+  var cuerpo=el('div','pk-cuerpo'),banner=a.querySelector('.banner');
+  [].slice.call(a.children).forEach(function(n){if(n!==banner)cuerpo.appendChild(n)});
+  cuerpo.appendChild(boton('pk-pedir','Quiero este paquete','Hola Miss Katty, quiero el paquete '+nombre));
+  a.appendChild(fotos);a.appendChild(cuerpo);
+ });
+}
+
+/* ---- paquetes: cinta de fotos enteras que se mueve ---- */
+function cintasPaquetes(){
+ document.querySelectorAll('#paquetes article.pk').forEach(function(a){
+  var viejo=a.querySelector('.pk-fotos');if(!viejo)return;
+  var grupos=[].map.call(a.querySelectorAll('.mini[data-id]'),function(m){
+   var t=document.getElementById('t-'+m.dataset.id),imgs=t?[].slice.call(t.content.querySelectorAll('img')):[],fotos=unicas(imgs);
+   if(!fotos.length)fotos=unicas(m.querySelectorAll('img'));
+   return {m:m,nombre:m.querySelector('b').textContent,fotos:fotos}});
+  var mezcla=[];for(var k=0;k<3;k++)grupos.forEach(function(g){if(g.fotos[k])mezcla.push({s:g.fotos[k].s,a:g.fotos[k].a,g:g})});
+  function cinta(lista,inv){
+   var c=el('div','pk-cinta'),t=el('div','pk-tira'+(inv?' inv':''));t.style.setProperty('--t',(lista.length*5)+'s');
+   lista.concat(lista).forEach(function(f,i){var b=el('button','pk-foto');b.type='button';if(i>=lista.length){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}
+    var im=el('img');im.src=f.s;im.alt=f.a||f.g.nombre;im.loading='lazy';b.appendChild(im);b.appendChild(el('span','',f.g.nombre));b.addEventListener('click',function(){f.g.m.click()});t.appendChild(b)});
+   c.appendChild(t);return c}
+  var caja=el('div','pk-cintas');
+  if(a.classList.contains('rec')){caja.appendChild(cinta(mezcla,false));caja.appendChild(cinta(mezcla.slice(4).concat(mezcla.slice(0,4)),true))}else caja.appendChild(cinta(mezcla,false));
+  var desfase=[].indexOf.call(document.querySelectorAll('#paquetes article.pk'),a)*7;caja.querySelectorAll('.pk-tira').forEach(function(t){t.style.animationDelay='-'+desfase+'s'});
+  viejo.replaceWith(caja);
+ });
+ var sec=document.getElementById('paquetes');
+ if(sec&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){sec.querySelectorAll('.pk-foto img').forEach(function(i){i.loading='eager'});o.disconnect()}},{rootMargin:'700px 0px'});o.observe(sec)}
+}
+
+/* ---- franjas de color ---- */
+function franjas(){
+ function pon(n,color,clase){if(!n)return;n.classList.add('hx-franja');n.style.setProperty('--f',color);if(clase)n.classList.add(clase)}
+ var katty=(document.querySelector('.pres-w')||{}).parentNode;
+ var secs=[].slice.call(document.querySelectorAll('section.sec'));
+ var gal=secs.filter(function(s){return s.querySelector('figure.it:not(.cap)')&&!s.id})[0],frases=secs.filter(function(s){return s.querySelector('blockquote.q')&&!s.id})[0];
+ pon(katty,'#FFF6F1');pon(document.getElementById('testimonios'),'#FFFFFF');pon(document.getElementById('actividades'),'#E3F3F0');
+ pon(document.getElementById('paquetes'),'#11615D');pon(document.getElementById('arma'),'#FFF3EF');pon(document.getElementById('como'),'#E3F3F0');
+ pon(gal,'#FFFFFF','hx-galeria');pon(frases,'#FFF3EF','hx-frases');pon(document.getElementById('preguntas'),'#FFFFFF');
+}
+
+/* ---- portada ---- */
+function portada(){
+ var him=document.querySelector('.him'),bg=document.querySelector('.him-bg'),txt=document.querySelector('.him-txt');if(!him||!bg||!txt)return;
+ var cartas=['a','b'].map(function(c){var d=el('div','hx-carta '+c),i=el('img');i.alt='';d.appendChild(i);him.insertBefore(d,bg);return i});
+ var slides=[].slice.call(bg.querySelectorAll('.him-s'));
+ function dir(s){var i=s.querySelector('img');return i.getAttribute('data-src')||i.getAttribute('data-espera')||i.getAttribute('src')}
+ function pintar(){var k=0;slides.forEach(function(s,n){if(s.classList.contains('on'))k=n});
+  [slides.length-1,1].forEach(function(salto,j){var s=slides[(k+salto)%slides.length],u=dir(s);if(cartas[j].getAttribute('src')!==u){cartas[j].setAttribute('src',u);cartas[j].style.objectPosition=s.querySelector('img').style.objectPosition||'50% 30%'}})}
+ function ya(){pintar();new MutationObserver(pintar).observe(bg,{subtree:true,attributes:true,attributeFilter:['class']})}
+ if(window.__libre)ya();else addEventListener('libera',ya,{once:true});
+ var bs=el('div','hx-botones'),v=el('a','hx-btn p','Ver actividades');v.href='#actividades';bs.appendChild(v);
+ var w=boton('hx-btn s','Cotizar mi cumpleaños','Hola Miss Katty, quiero cotizar un cumpleaños');bs.appendChild(w);txt.appendChild(bs);
+ /* un mensaje real, tomado de "Lo que dicen las mamás" (no se inventa) */
+ var q=[].map.call(document.querySelectorAll('blockquote.q p'),function(p){return p.textContent}).filter(function(t){return t.indexOf('impecable')>=0})[0];
+ if(q){var m=el('div','hx-msg');m.appendChild(el('p','',q));m.appendChild(el('small','','Mensaje de una mamá ✓✓'));him.appendChild(m)}
+}
+
+/* ---- Miss Katty ---- */
+function katty(){
+ var c=document.querySelector('.presenta-card');if(!c)return;
+ var p=c.firstChild;c.insertBefore(el('span','hx-ojo','Quiénes somos'),p);c.insertBefore(el('h2','hx-titulo','Miss Katty'),p);
+ var s=el('div','hx-sellos');['👩‍🏫 Maestras de educación inicial','💛 Miss Katty: más de 20 años de experiencia','🎨 Adaptado a tu temática'].forEach(function(t){s.appendChild(el('span','',t))});c.appendChild(s);
+}
+
+/* ---- testimonios ---- */
+function testimonios(){
+ var w=document.querySelector('#testimonios>.w');if(!w)return;
+ var fotos=unicas(w.querySelectorAll('.cap img'));if(!fotos.length)return;
+ var esc=el('div','hx-testi'),ctl=el('div','hx-ctl'),ant=el('button','','‹'),sig=el('button','','›'),pts=el('div','hx-puntos'),k=0,pausa=false,n=fotos.length;
+ ant.type=sig.type='button';ant.setAttribute('aria-label','Mensaje anterior');sig.setAttribute('aria-label','Mensaje siguiente');
+ var cards=fotos.map(function(f,i){var b=el('button','hx-cap');b.type='button';var im=el('img');im.src=f.s;im.alt=f.a;im.loading='lazy';b.appendChild(im);
+  b.addEventListener('click',function(){if(i!==k){ir(i);return}var lb=document.getElementById('lb');if(lb){lb.querySelector('img').src=im.src;lb.classList.add('on');document.body.style.overflow='hidden'}});
+  esc.appendChild(b);var d=el('i');d.addEventListener('click',function(){ir(i)});pts.appendChild(d);return b});
+ function ir(x){k=(x+n)%n;cards.forEach(function(c,i){var d=((i-k)%n+n)%n;if(d>n/2)d-=n;var a=Math.abs(d);
+   var an=c.offsetWidth||520;c.style.transform='translateX('+(d*an*(a===1?.75:1.23))+'px) scale('+(a===0?1:a===1?.72:.55)+')';c.style.opacity=a===0?1:a===1?.55:0;c.style.zIndex=10-a;c.style.pointerEvents=a>1?'none':'auto';c.tabIndex=a===0?0:-1});
+  [].forEach.call(pts.children,function(p,i){p.classList.toggle('on',i===k)});if(a_eager)cards.forEach(function(c){c.firstChild.loading='eager'})}
+ var a_eager=false;
+ ant.addEventListener('click',function(){ir(k-1)});sig.addEventListener('click',function(){ir(k+1)});
+ ctl.appendChild(ant);ctl.appendChild(pts);ctl.appendChild(sig);w.appendChild(esc);w.appendChild(ctl);ir(0);
+ [esc,ctl].forEach(function(z){z.addEventListener('mouseenter',function(){pausa=true});z.addEventListener('mouseleave',function(){pausa=false})});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){var r=esc.getBoundingClientRect();if(!pausa&&r.bottom>0&&r.top<innerHeight){a_eager=true;ir(k+1)}},4500);
+}
+
+/* ---- reservar y preguntas: título a un lado ---- */
+function lado(titulos,extra){var d=el('div','hx-lado');titulos.forEach(function(t){if(t)d.appendChild(t)});extra.forEach(function(t){d.appendChild(t)});return d}
+function reserva(){
+ var w=document.querySelector('#como>.w');if(!w)return;
+ var d=lado([w.querySelector('h2'),w.querySelector('p.sub')],[boton('hx-btn w','Separar mi fecha','Hola Miss Katty, quiero separar una fecha para un cumpleaños')]);
+ w.insertBefore(d,w.firstChild);
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var n=[].indexOf.call(e.target.parentNode.children,e.target);setTimeout(function(){e.target.classList.remove('hx-oculto');e.target.classList.add('hx-visto')},n*130);o.unobserve(e.target)}})},{threshold:.2});
+  w.querySelectorAll('.pstep').forEach(function(x){x.classList.add('hx-oculto');o.observe(x)})}
+}
+function preguntas(){
+ var s=document.querySelector('#preguntas>section');if(!s)return;
+ var d=lado([s.querySelector('h2')],[el('p','hx-nota','¿Tienes otra duda? Escríbenos y la vemos contigo.'),boton('hx-btn w','Hacer una pregunta','Hola Miss Katty, tengo una pregunta')]);
+ s.insertBefore(d,s.firstChild);
+}
+
+/* ---- cierre y pie ---- */
+function cierre(){
+ var c=document.querySelector('.cierre');if(!c)return;
+ var h=c.querySelector('h2'),p=c.querySelector('p');if(!h||!p)return;
+ var caja=el('div','hx-cierre'),im=el('img'),t=el('div'),bs=el('div','hx-botones');
+ im.src='img/picnic-party-1.jpg';im.alt='Niños en un Picnic Party de Miss Katty Land';im.loading='lazy';
+ p.textContent='Cuéntanos la edad de tu peque, la fecha y la temática, y te respondemos por WhatsApp.';
+ bs.appendChild(boton('hx-btn w','Escríbenos por WhatsApp','Hola Miss Katty, quiero cotizar un cumpleaños'));
+ var v=el('a','hx-btn s','Ver paquetes');v.href='#paquetes';bs.appendChild(v);
+ t.appendChild(h);t.appendChild(p);t.appendChild(bs);caja.appendChild(im);caja.appendChild(t);
+ var pie=el('div','hx-pie');
+ pie.innerHTML='<div><b>Miss Katty Land</b>Cumpleaños creativos en Ica, Perú.<br>Imágenes referenciales.</div>'+
+  '<div><b>Escríbenos</b><a target="_blank" rel="noopener" href="https://wa.me/51941474847">941 474 847</a></div>'+
+  '<div><b>Síguenos</b>Instagram: <a target="_blank" rel="noopener" href="https://www.instagram.com/misskaty_land/">@misskaty_land</a><br>Facebook: <a target="_blank" rel="noopener" href="https://www.facebook.com/people/MISS-KATTY/100063470021860/">MISS KATTY</a></div>';
+ c.appendChild(caja);c.appendChild(pie);
+}
+
+/* ---- personajes ---- */
+function personajes(){
+ var ex=document.querySelector('.ex'),cuerpo=document.querySelector('.ex-cuerpo'),lista=document.querySelector('.ex-lista');if(!ex)return;
+ var srcs=[].map.call(document.querySelectorAll('.gfila .corre img'),function(i){return i.getAttribute('data-src')||i.getAttribute('data-espera')||i.getAttribute('src')});if(!srcs.length)return;
+ var pj=el('img','hx-pj');pj.alt='';var actual=0,visto=false;
+ function poner(){
+  var tabs=[].slice.call(ex.querySelectorAll('.ex-tabs button')),k=0;tabs.forEach(function(t,i){if(t.classList.contains('on'))k=i});actual=k;
+  var margen=(innerWidth-1180)/2>=118,corta=lista.querySelectorAll('.ex-item').length<=5;
+  pj.remove();if(!visto||(!margen&&!corta))return;
+  pj.className='hx-pj '+(margen?'margen':'lista');(margen?cuerpo:lista).appendChild(pj);pj.removeAttribute('src');pj.src=srcs[k%srcs.length];void pj.offsetWidth;pj.classList.add('entra')}
+ ex.querySelector('.ex-tabs').addEventListener('click',function(){setTimeout(poner,0)});
+ new IntersectionObserver(function(es,o){if(es[0].isIntersecting){visto=true;poner();o.disconnect()}},{threshold:.15}).observe(cuerpo);
+ addEventListener('resize',function(){if(visto)poner()});
+}
+/* símbolo de WhatsApp en el botón del menú y en "Quiero este paquete" */
+function iconosWA(){
+ var ic=document.querySelector('.wa a svg');if(!ic)return;
+ document.querySelectorAll('.pc-wa,.pk-pedir,.hx-cierre .hx-btn.w').forEach(function(b){var s=ic.cloneNode(true);s.setAttribute('class','hx-ic');s.setAttribute('aria-hidden','true');b.classList.add('hx-conic');b.insertBefore(s,b.firstChild)});
+}
+function etapas(){cintasPaquetes();franjas();portada();katty();testimonios();reserva();preguntas();cierre();personajes();iconosWA()}
+
+function comun(){document.body.classList.add('mx')}
+function modelo(){
+ [['arma','#FFF3EF'],['preguntas','#FFFFFF']].forEach(function(f){var n=document.getElementById(f[0]);if(n){n.classList.add('hx-franja');n.style.setProperty('--f',f[1])}});
+ reserva();preguntas();cierre();
+ iconosWA();   /* símbolo de WhatsApp en el botón del cierre */
+}
+
+ function ir(){comun();modelo();dispatchEvent(new Event('resize'))}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ir);else ir();
+})();
+</script>
 </body></html>
